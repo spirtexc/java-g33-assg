@@ -110,7 +110,7 @@ public class Users {
         User u = new User ();
         u.userId = nextUserID(list);
         u.username = username;
-        u.passwordHash = Utility.hash.hash(password);
+        u.passwordHash = Utility.hash.hashPass(password);
         u.role = role;
         u.fullName = fullName;
         u.phone = phone;
@@ -168,7 +168,7 @@ public class Users {
         }
         target.username = username;
         if (newPassword != null && !newPassword.isEmpty()) {
-            target.passwordHash = Utility.hash.hash(newPassword);
+            target.passwordHash = Utility.hash.hashPass(newPassword);
         }
         target.fullName = fullName;
         target.phone = phone;

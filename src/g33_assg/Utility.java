@@ -4,7 +4,7 @@
  */
 package g33_assg;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.security.MessageDigest;
 import java.util.Base64;
 
@@ -13,23 +13,18 @@ import java.util.Base64;
  * @author cwz
  */
 public class Utility {
-  
-
-
-    
-    
     // hash verify
     public class hash {
 
         // 1. GENERATE
-        public static String hash(String password) throws Exception {
+        public static String hashPass(String password) throws Exception {
             byte[] bytes = MessageDigest.getInstance("SHA-256").digest(password.getBytes());
             return Base64.getEncoder().encodeToString(bytes);
         }
 
         // 2. VERIFY
         public static boolean verify(String password, String storedHash) throws Exception {
-            return hash(password).equals(storedHash);
+            return hashPass(password).equals(storedHash);
         }
     }
 
