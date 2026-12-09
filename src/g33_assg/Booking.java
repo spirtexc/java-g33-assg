@@ -6,6 +6,7 @@ package g33_assg;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import g33_assg.Users.User;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,14 +18,21 @@ import java.util.List;
 public class Booking {
 
     private String bookingId;
-    private String studentId;
+    private User userObj;
     private String classId;
     private String previousClassId;
     private String bookingDate;
     private String bookingStatus;
     private static final String bookingData = "data/bookings.json";
     private static final ObjectMapper mapper = new ObjectMapper().disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+    private String studentId;
     public Booking() {}
+    
+    
+    public User getUserObj()
+    {
+        return userObj;
+    }
 
     public String getBookingId() { return bookingId; }
     public void setBookingId(String bookingId) { this.bookingId = bookingId; }
@@ -50,5 +58,10 @@ public class Booking {
             return new ArrayList<>();
         }
         return mapper.readValue(f, new TypeReference<List<Booking>>() {});
+    }
+        
+    //For instructor
+    public static void save(List<Booking> list) throws IOException {
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(bookingData), list);
     }
 }

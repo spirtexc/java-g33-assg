@@ -1,0 +1,29 @@
+[
+  {
+    "issueId": "FPR001",
+    "reportedByInstructorId": "USR002",
+    "facilityArea": "Training Mats",
+    "issueDescription": "Torn vinyl seam near east corner mat",
+    "reportedDate": "2026-11-25",
+    "issueStatus": "Reported",
+    "officerRemarks": "-"
+  },
+  {
+    "issueId": "FPR002",
+    "reportedByInstructorId": "USR002",
+    "facilityArea": "Air-Conditioning",
+    "issueDescription": "Unit 2 blowing warm air in main hall",
+    "reportedDate": "2026-11-20",
+    "issueStatus": "In Progress",
+    "officerRemarks": "Technician booked for 2026-12-02"
+  },
+  {
+    "issueId": "FPR003",
+    "reportedByInstructorId": "USR007",
+    "facilityArea": "Lighting",
+    "issueDescription": "Two ceiling lights flickering in Studio B",
+    "reportedDate": "2026-11-18",
+    "issueStatus": "Resolved",
+    "officerRemarks": "Replaced both LED tubes"
+  }
+]

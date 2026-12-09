@@ -1,0 +1,16 @@
+[
+  {
+    "ratingId": "RAT001",
+    "attendanceId": "ATT001",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-12-02"
+  },
+  {
+    "ratingId": "RAT002",
+    "attendanceId": "ATT002",
+    "score": 4,
+    "comment": "Good drills, very structured warm-up",
+    "ratingDate": "2026-12-03"
+  }
+]

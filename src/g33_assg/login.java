@@ -5,6 +5,12 @@
 package g33_assg;
 
 
+import g33_assg.Manager;
+import g33_assg.Manager;
+import g33_assg.Users;
+import g33_assg.Users;
+import g33_assg.Utility;
+import g33_assg.Utility;
 import java.util.List;
 
 /**
@@ -28,7 +34,6 @@ public class login extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
         java.awt.GridBagConstraints gridBagConstraints;
 
         jLabel3 = new javax.swing.JLabel();
@@ -64,10 +69,10 @@ public class login extends javax.swing.JFrame {
 
         taUsername.setColumns(18);
         taUsername.addActionListener(new java.awt.event.ActionListener() {
-                    public void actionPerformed(java.awt.event.ActionEvent evt) {
-                        taUsernameActionPerformed(evt);
-                    }
-                });
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                taUsernameActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -87,10 +92,10 @@ public class login extends javax.swing.JFrame {
 
         taPwd.setColumns(18);
         taPwd.addActionListener(new java.awt.event.ActionListener() {
-                    public void actionPerformed(java.awt.event.ActionEvent evt) {
-                        taPwdActionPerformed(evt);
-                    }
-                });
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                taPwdActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -101,28 +106,29 @@ public class login extends javax.swing.JFrame {
         getContentPane().add(taPwd, gridBagConstraints);
 
         pnlLoginButtons.setLayout(new java.awt.GridLayout(1, 3, 8, 0));
+
         jButton4.setText("Clear");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
-                    public void actionPerformed(java.awt.event.ActionEvent evt) {
-                        jButton4ActionPerformed(evt);
-                    }
-                });
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
         pnlLoginButtons.add(jButton4);
 
         jButton2.setText("Login");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
-                    public void actionPerformed(java.awt.event.ActionEvent evt) {
-                        jButton2ActionPerformed(evt);
-                    }
-                });
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
         pnlLoginButtons.add(jButton2);
 
         jButton3.setText("Exit");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
-                    public void actionPerformed(java.awt.event.ActionEvent evt) {
-                        jButton3ActionPerformed(evt);
-                    }
-                });
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
         pnlLoginButtons.add(jButton3);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -168,6 +174,9 @@ public class login extends javax.swing.JFrame {
         } else if (role.equalsIgnoreCase("admin") || role.equalsIgnoreCase("Administrator")){
             this.dispose();   
             //new Admin().setVisible(true);
+        } else if (role.equalsIgnoreCase("instructor")) {
+            this.dispose();
+            new InstructorMenu(user).setVisible(true);
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Login success, role: " + role);
         }

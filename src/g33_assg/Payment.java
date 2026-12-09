@@ -56,4 +56,9 @@ public class Payment {
         }
         return mapper.readValue(f, new TypeReference<List<Payment>>() {});
     }
+    
+    //For instructor
+    public static void save(List<Payment> list) throws IOException {
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File(paymentData), list);
+    }
 }
