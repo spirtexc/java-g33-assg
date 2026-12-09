@@ -1,0 +1,32 @@
+[
+  {
+    "classId": "CLS001",
+    "instructorId": "USR003",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-12-01",
+    "startTime": "18:00",
+    "capacity": 20,
+    "fee": 120,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS004",
+    "instructorId": "USR003",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-12-04",
+    "startTime": "19:30",
+    "capacity": 16,
+    "fee": 120,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS005",
+    "instructorId": "USR003",
+    "discipline": "Krav Maga",
+    "scheduleDate": "2026-12-05",
+    "startTime": "10:00",
+    "capacity": 12,
+    "fee": 150,
+    "classStatus": "Available"
+  }
+]

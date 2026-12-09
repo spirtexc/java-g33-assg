@@ -1,0 +1,42 @@
+[
+  {
+    "userId": "USR003",
+    "username": "inst_kenji",
+    "passwordHash": "demo",
+    "role": "Instructor",
+    "fullName": "Kenji Sato",
+    "phone": "012-3456703",
+    "email": "kenji@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR005",
+    "username": "att_chloe",
+    "passwordHash": "demo",
+    "role": "AttendanceOfficer",
+    "fullName": "Chloe Lim",
+    "phone": "012-3456705",
+    "email": "chloe@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR006",
+    "username": "stu_arthur",
+    "passwordHash": "demo",
+    "role": "Student",
+    "fullName": "Arthur Pendelton",
+    "phone": "013-9876501",
+    "email": "arthur@example.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR008",
+    "username": "stu_meiling",
+    "passwordHash": "demo",
+    "role": "Student",
+    "fullName": "Wong Mei Ling",
+    "phone": "013-9876502",
+    "email": "meiling@example.com",
+    "accountStatus": "Active"
+  }
+]
