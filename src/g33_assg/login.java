@@ -180,6 +180,9 @@ public class login extends javax.swing.JFrame {
         } else if (role.equalsIgnoreCase("AttendanceOfficer")) {
             this.dispose();
             new AttendanceFrame().setVisible(true);
+        } else if (role.equalsIgnoreCase("student")) {
+            this.dispose();
+            new g33_assg.StudentForms.StudentMain(user.getFullName(), user.getUserId());
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Login success, role: " + role);
         }
