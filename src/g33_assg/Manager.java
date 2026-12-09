@@ -4,7 +4,6 @@
  */
 package g33_assg;
 
-import g33_assg.Users.User;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -725,9 +724,7 @@ public class Manager extends javax.swing.JFrame {
                             pay = p;
                         }
                     }
-                    
-                    User studObj = b.getUserObj();
-                    model.addRow(new Object[]{b.getBookingId(), studObj.getUserId() + " - " + studObj.getFullName() , b.getClassId(), b.getBookingDate(), b.getBookingStatus(), pay == null ? "-" : money(pay.getAmount()), pay == null ? "Unpaid" : pay.getPaymentStatus()});
+                    model.addRow(new Object[]{b.getBookingId(), b.getStudentId(), b.getClassId(), b.getBookingDate(), b.getBookingStatus(), pay == null ? "-" : money(pay.getAmount()), pay == null ? "Unpaid" : pay.getPaymentStatus()});
                 }
             }
             lblRegistrations.setText(String.valueOf(countBookings(bookings, period)));
