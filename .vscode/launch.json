@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run G33_assg",
+      "request": "launch",
+      "mainClass": "g33_assg.G33_assg",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

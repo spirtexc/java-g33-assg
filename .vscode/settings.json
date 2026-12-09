@@ -1,0 +1,22 @@
+{
+  "java.project.sourcePaths": ["src"],
+  "java.project.outputPath": "bin",
+  "java.project.referencedLibraries": ["lib/**/*.jar"],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "files.encoding": "utf8",
+  "files.exclude": {
+    "bin": true,
+    "build": true,
+    "dist": true,
+    "**/*.bak": true
+  },
+  "files.associations": {
+    "*.form": "xml"
+  },
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.pruneOnFetch": true,
+  "merge-conflict.autoNavigateNextConflict.enabled": true,
+  "git.mergeEditor": true
+}
