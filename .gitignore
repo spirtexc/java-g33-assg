@@ -1,10 +1,11 @@
 build/
 dist/
 bin/
-data/
+/data/
 nbproject/private/
 *.class
 *.bak
 hs_err_pid*.log
 .DS_Store
 Thumbs.db
+/.vs/java-g33-assg.slnx/FileContentIndex
