@@ -1,7 +1,7 @@
 build/
 dist/
 bin/
-data/
+/data/
 nbproject/private/
 *.class
 *.bak

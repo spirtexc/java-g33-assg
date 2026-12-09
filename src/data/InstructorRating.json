@@ -1,0 +1,37 @@
+[
+  {
+    "ratingId": "RAT001",
+    "attendanceId": "ATT001",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-12-01"
+  },
+  {
+    "ratingId": "RAT002",
+    "attendanceId": "ATT002",
+    "score": 4,
+    "comment": "Good drills, very structured warm-up",
+    "ratingDate": "2026-12-04"
+  },
+  {
+    "ratingId": "RAT003",
+    "attendanceId": "ATT004",
+    "score": 5,
+    "comment": "Excellent instruction and technique guidance",
+    "ratingDate": "2026-12-06"
+  },
+  {
+    "ratingId": "RAT004",
+    "attendanceId": "ATT005",
+    "score": 4,
+    "comment": "Helpful feedback and good class pace",
+    "ratingDate": "2026-12-07"
+  },
+  {
+    "ratingId": "RAT005",
+    "attendanceId": "ATT006",
+    "score": 5,
+    "comment": "Clear demonstrations and engaging lesson",
+    "ratingDate": "2026-12-08"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "attendanceId": "ATT001",
+    "bookingId": "BKG001",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-12-01",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT002",
+    "bookingId": "BKG002",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-04",
+    "remarks": "Arrived 10 mins late to CLS004"
+  },
+  {
+    "attendanceId": "ATT003",
+    "bookingId": "BKG004",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-12-05",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT004",
+    "bookingId": "BKG006",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-12-06",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT005",
+    "bookingId": "BKG007",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-07",
+    "remarks": "Arrived 5 mins late"
+  },
+  {
+    "attendanceId": "ATT006",
+    "bookingId": "BKG008",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-12-08",
+    "remarks": "On time"
+  }
+]
