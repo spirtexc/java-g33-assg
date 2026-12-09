@@ -1,0 +1,62 @@
+[
+  {
+    "userId": "USR000",
+    "username": "admin",
+    "passwordHash": "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
+    "role": "admin",
+    "fullName": "admin",
+    "phone": "012-34567890",
+    "email": "admin@admin.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR001",
+    "username": "manager",
+    "passwordHash": "buSkac1OkQU4R/XT/LYdvMkejw7xC+d0jaTEobo4LRc=",
+    "role": "manager",
+    "fullName": "manager",
+    "phone": "012-34567890",
+    "email": "manager@manager.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR002",
+    "username": "instructor",
+    "passwordHash": "zy64lMxA9cbngZEAY4WSeKOyFKOhT+25yjNso5liuFY=",
+    "role": "Instructor",
+    "fullName": "instructor",
+    "phone": "012-34567890",
+    "email": "instructor@instructor.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR003",
+    "username": "facilities",
+    "passwordHash": "PFylVUov1Iy8xiMeVkc9KMpgfjxZ7lRRAuBnQOi7pHo=",
+    "role": "FacilitiesOfficer",
+    "fullName": "facilities",
+    "phone": "012-34567890",
+    "email": "facilities@facilities.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR004",
+    "username": "attendance",
+    "passwordHash": "WjvLzvW05NBpz4HbQjpd5iTG0LwywifNMtS8nukUXsE=",
+    "role": "AttendanceOfficer",
+    "fullName": "attendance",
+    "phone": "012-34567890",
+    "email": "attendance@attendance.com",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR005",
+    "username": "student",
+    "passwordHash": "JkyMOBvxbJgqTlmw3UxveAjFGgX2TDXbQsx4oqcodbs=",
+    "role": "Student",
+    "fullName": "student",
+    "phone": "012-34567890",
+    "email": "student@student.com",
+    "accountStatus": "Active"
+  }
+]

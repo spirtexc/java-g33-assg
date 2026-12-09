@@ -1,0 +1,42 @@
+[
+  {
+    "bookingId": "BKG001",
+    "studentId": "USR006",
+    "classId": "CLS001",
+    "previousClassId": null,
+    "bookingDate": "2026-11-28",
+    "bookingStatus": "Confirmed"
+  },
+  {
+    "bookingId": "BKG002",
+    "studentId": "USR006",
+    "classId": "CLS004",
+    "previousClassId": "CLS002",
+    "bookingDate": "2026-11-26",
+    "bookingStatus": "Rescheduled"
+  },
+  {
+    "bookingId": "BKG003",
+    "studentId": "USR006",
+    "classId": "CLS003",
+    "previousClassId": null,
+    "bookingDate": "2026-11-27",
+    "bookingStatus": "Cancelled"
+  },
+  {
+    "bookingId": "BKG004",
+    "studentId": "USR008",
+    "classId": "CLS005",
+    "previousClassId": null,
+    "bookingDate": "2026-11-29",
+    "bookingStatus": "Confirmed"
+  },
+  {
+    "bookingId": "BKG005",
+    "studentId": "USR008",
+    "classId": "CLS001",
+    "previousClassId": null,
+    "bookingDate": "2026-11-29",
+    "bookingStatus": "Confirmed"
+  }
+]

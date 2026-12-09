@@ -1,0 +1,16 @@
+[
+  {
+    "attendanceId": "ATT001",
+    "bookingId": "BKG001",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-12-01",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT002",
+    "bookingId": "BKG005",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-01",
+    "remarks": "Arrived 10 mins late"
+  }
+]

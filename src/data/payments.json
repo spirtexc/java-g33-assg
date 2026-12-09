@@ -1,0 +1,30 @@
+[
+  {
+    "paymentId": "PAY001",
+    "bookingId": "BKG001",
+    "amount": 120.0,
+    "paymentDate": "2026-11-28",
+    "paymentStatus": "Paid"
+  },
+  {
+    "paymentId": "PAY002",
+    "bookingId": "BKG002",
+    "amount": 120.0,
+    "paymentDate": "2026-11-26",
+    "paymentStatus": "Paid"
+  },
+  {
+    "paymentId": "PAY003",
+    "bookingId": "BKG003",
+    "amount": 100.0,
+    "paymentDate": "2026-11-27",
+    "paymentStatus": "Refunded"
+  },
+  {
+    "paymentId": "PAY004",
+    "bookingId": "BKG004",
+    "amount": 150.0,
+    "paymentDate": "2026-11-29",
+    "paymentStatus": "Paid"
+  }
+]
