@@ -5,7 +5,7 @@
       "type": "java",
       "name": "Run G33_assg",
       "request": "launch",
-      "mainClass": "g33_assg.G33_assg",
+      "mainClass": "g33_assg.AttendanceFrame",
       "cwd": "${workspaceFolder}"
     }
   ]
