@@ -177,6 +177,9 @@ public class login extends javax.swing.JFrame {
         } else if (role.equalsIgnoreCase("instructor")) {
             this.dispose();
             new InstructorMenu(user).setVisible(true);
+        } else if (role.equalsIgnoreCase("AttendanceOfficer")) {
+            this.dispose();
+            new AttendanceFrame().setVisible(true);
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Login success, role: " + role);
         }
