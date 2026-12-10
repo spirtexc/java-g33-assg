@@ -6,7 +6,6 @@ package g33_assg;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import g33_assg.Users.User;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -18,7 +17,6 @@ import java.util.List;
 public class Booking {
 
     private String bookingId;
-    private User userObj;
     private String classId;
     private String previousClassId;
     private String bookingDate;
@@ -28,12 +26,6 @@ public class Booking {
     private String studentId;
     public Booking() {}
     
-    
-    public User getUserObj()
-    {
-        return userObj;
-    }
-
     public String getBookingId() { return bookingId; }
     public void setBookingId(String bookingId) { this.bookingId = bookingId; }
 
