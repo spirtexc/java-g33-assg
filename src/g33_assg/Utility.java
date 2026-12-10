@@ -27,7 +27,7 @@ public class Utility {
             return hashPass(password).equals(storedHash);
         }
     }
-
+    
     public static boolean isValidPhone(String phone) {
         return phone != null && phone.matches("^0\\d{1,2}-?\\d{7,8}$");
     }

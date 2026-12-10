@@ -89,6 +89,13 @@ public class Users {
         return null;
     }
 
+    public static User findById(List<User> list, String userId) {
+        for (User u : list) {
+            if (u.getUserId().equals(userId)) return u;
+        }
+        return null;
+    }
+
     public static String findUserRole(List<User> list, String username) {
         for (User u : list) {
             if (u.getUsername().equals(username)) return u.getRole();
@@ -152,13 +159,7 @@ public class Users {
     }
     public static boolean update(String userId, String username, String newPassword, String fullName, String phone, String email, String status) throws Exception {
         List<User> list = load();
-        User target = null;
-        for (User u : list) {
-            if (u.getUserId().equals(userId)) {
-                target = u;
-                break;
-            }
-        }
+        User target = findById(list, userId);
         if (target == null) {
             return false;
         }
@@ -180,13 +181,12 @@ public class Users {
 
     public static boolean delete(String userId) throws Exception {
         List<User> list = load();
-        for (User u : list) {
-            if (u.getUserId().equals(userId)) {
-                list.remove(u);
-                save(list);
-                return true;
-            }
+        User target = findById(list, userId);
+        if (target == null) {
+            return false;
         }
-        return false;
+        list.remove(target);
+        save(list);
+        return true;
     }
 }
