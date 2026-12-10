@@ -29,6 +29,7 @@ public class InstructorMenu extends javax.swing.JFrame {
      * Creates new form instructor
      */
     public InstructorMenu() {
+        this("USR002", "instructor");
     }
     
     public InstructorMenu(Users.User user) {
@@ -634,6 +635,11 @@ public class InstructorMenu extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Nothing changed.");
                 return;
             }
+            ClassSchedule clash = ClassSchedule.checkClash(all, instructorId, date.toString(), time.toString(), classId);
+            if (clash != null){
+                JOptionPane.showMessageDialog(this, "This time clashes with " + clash.getClassId() + " | " + clash.getDiscipline() + " | " + clash.getStartTime(), "Schedule Clash", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             
             c.setDiscipline(discipline);
             c.setScheduleDate(date.toString());
@@ -825,7 +831,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         
         String issueId = tblIssues.getValueAt(row, 0).toString();
         
-        int answer = JOptionPane.showConfirmDialog(this, "Delete issue " + issueId, "Confirm delete?", JOptionPane.YES_NO_OPTION);
+        int answer = JOptionPane.showConfirmDialog(this, "Delete issue " + issueId + "?", "Confirm delete", JOptionPane.YES_NO_OPTION);
         if (answer != JOptionPane.YES_NO_OPTION){
             return;
         }
@@ -944,6 +950,7 @@ public class InstructorMenu extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "This class is already cancel or already start");
                 loadClassTable();
                 clearClassForm();
+                return;
             }
             
             int answer = JOptionPane.showConfirmDialog(this, "Cancel class " + classId + "?\n" + "Any bookings will be cancelled and payments will refunded.","Confirm cancel", JOptionPane.YES_NO_OPTION);
@@ -972,7 +979,6 @@ public class InstructorMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_btnClearClassActionPerformed
 
     private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed
-        System.out.println(">>> Filter clicked");
         showRatingTable();
     }//GEN-LAST:event_btnFilterActionPerformed
 
@@ -1165,17 +1171,20 @@ public class InstructorMenu extends javax.swing.JFrame {
             return "Class date and time must be in the future.";
         }
         
-        if (feeInput.isEmpty()) {
+        if (feeInput.isEmpty()){
             return "Please enter the class fee.";
         }
         double fee;
         try {
             fee = Double.parseDouble(feeInput);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e){
             return "Please enter a valid number.";
         }
-        if (fee <= 100) {
-            return "Fee must be more than 100.";
+        if (fee <= 0){
+            return "Fee must be more than 0.";
+        }
+        if (fee >= 1000){
+            return "Fee not more than RM1000.";
         }
         return null;    
     }
@@ -1215,7 +1224,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         lblStatusResult.setText(p.getIssueStatus());
         txtRemark.setText(p.getOfficerRemarks());
         
-        boolean editable = p.canEdit() && p.getReportedByInstructorId().equals(instructorId);
+        boolean editable = p.canEdit();
         cmbFacilityArea.setEnabled(editable);
         txtDescription.setEnabled(editable);
         btnUpdateFP.setEnabled(editable);
@@ -1238,8 +1247,8 @@ public class InstructorMenu extends javax.swing.JFrame {
         cmbFacilityArea.setEnabled(true);
         txtDescription.setEnabled(true);
         btnReport.setEnabled(true);
-        btnUpdateFP.setEnabled(true);
-        btnDelete.setEnabled(true);
+        btnUpdateFP.setEnabled(false);
+        btnDelete.setEnabled(false);
         
         tblIssues.clearSelection();
     }
@@ -1266,7 +1275,6 @@ public class InstructorMenu extends javax.swing.JFrame {
     private void showRatingTable(){
         String disciplineFilter = cmbDisciplineRating.getSelectedItem().toString();
         String scoreFilter = cmbScores.getSelectedItem().toString();
-        System.out.println(">>> discipline = [" + disciplineFilter + "], score = [" + scoreFilter + "]");
         
         DefaultTableModel model = (DefaultTableModel) tblRatings.getModel();
         model.setRowCount(0);
