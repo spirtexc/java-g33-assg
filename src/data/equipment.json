@@ -4,28 +4,28 @@
     "equipmentId": "EQP001",
     "equipmentName": "Boxing Gloves 12oz",
     "unitCondition": "Good",
-    "availabilityStatus": "Available"
+    "availabilityStatus": "Under Repair"
   },
   {
     "unitId": "EQP001-U02",
     "equipmentId": "EQP001",
     "equipmentName": "Boxing Gloves 12oz",
     "unitCondition": "Good",
-    "availabilityStatus": "Available"
+    "availabilityStatus": "In Use"
   },
   {
     "unitId": "EQP001-U03",
     "equipmentId": "EQP001",
     "equipmentName": "Boxing Gloves 12oz",
     "unitCondition": "Good",
-    "availabilityStatus": "Available"
+    "availabilityStatus": "Under Repair"
   },
   {
     "unitId": "EQP001-U04",
     "equipmentId": "EQP001",
     "equipmentName": "Boxing Gloves 12oz",
     "unitCondition": "Good",
-    "availabilityStatus": "Available"
+    "availabilityStatus": "In Use"
   },
   {
     "unitId": "EQP001-U05",
