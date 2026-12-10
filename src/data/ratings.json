@@ -1,0 +1,296 @@
+[
+  {
+    "ratingId": "RAT001",
+    "attendanceId": "ATT001",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-01-10"
+  },
+  {
+    "ratingId": "RAT002",
+    "attendanceId": "ATT004",
+    "score": 5,
+    "comment": "Excellent technique breakdown",
+    "ratingDate": "2026-01-10"
+  },
+  {
+    "ratingId": "RAT003",
+    "attendanceId": "ATT007",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-01-25"
+  },
+  {
+    "ratingId": "RAT004",
+    "attendanceId": "ATT008",
+    "score": 2,
+    "comment": "Hard to follow the combinations",
+    "ratingDate": "2026-02-11"
+  },
+  {
+    "ratingId": "RAT005",
+    "attendanceId": "ATT011",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-02-25"
+  },
+  {
+    "ratingId": "RAT006",
+    "attendanceId": "ATT012",
+    "score": 4,
+    "comment": "Solid class, a bit crowded",
+    "ratingDate": "2026-02-23"
+  },
+  {
+    "ratingId": "RAT007",
+    "attendanceId": "ATT013",
+    "score": 2,
+    "comment": "Hard to follow the combinations",
+    "ratingDate": "2026-02-24"
+  },
+  {
+    "ratingId": "RAT008",
+    "attendanceId": "ATT015",
+    "score": 3,
+    "comment": "Okay overall, more partner drills please",
+    "ratingDate": "2026-03-10"
+  },
+  {
+    "ratingId": "RAT009",
+    "attendanceId": "ATT016",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-03-23"
+  },
+  {
+    "ratingId": "RAT010",
+    "attendanceId": "ATT017",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-03-23"
+  },
+  {
+    "ratingId": "RAT011",
+    "attendanceId": "ATT018",
+    "score": 4,
+    "comment": "Solid class, a bit crowded",
+    "ratingDate": "2026-04-11"
+  },
+  {
+    "ratingId": "RAT012",
+    "attendanceId": "ATT019",
+    "score": 5,
+    "comment": "Excellent technique breakdown",
+    "ratingDate": "2026-04-11"
+  },
+  {
+    "ratingId": "RAT013",
+    "attendanceId": "ATT020",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-04-11"
+  },
+  {
+    "ratingId": "RAT014",
+    "attendanceId": "ATT022",
+    "score": 2,
+    "comment": "Hard to follow the combinations",
+    "ratingDate": "2026-04-24"
+  },
+  {
+    "ratingId": "RAT015",
+    "attendanceId": "ATT023",
+    "score": 3,
+    "comment": "Decent class but felt rushed",
+    "ratingDate": "2026-04-24"
+  },
+  {
+    "ratingId": "RAT016",
+    "attendanceId": "ATT025",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-05-10"
+  },
+  {
+    "ratingId": "RAT017",
+    "attendanceId": "ATT026",
+    "score": 4,
+    "comment": "Good drills, well-structured warm-up",
+    "ratingDate": "2026-05-10"
+  },
+  {
+    "ratingId": "RAT018",
+    "attendanceId": "ATT027",
+    "score": 3,
+    "comment": "Decent class but felt rushed",
+    "ratingDate": "2026-05-10"
+  },
+  {
+    "ratingId": "RAT019",
+    "attendanceId": "ATT028",
+    "score": 4,
+    "comment": "Good drills, well-structured warm-up",
+    "ratingDate": "2026-06-10"
+  },
+  {
+    "ratingId": "RAT020",
+    "attendanceId": "ATT030",
+    "score": 3,
+    "comment": "Decent class but felt rushed",
+    "ratingDate": "2026-06-10"
+  },
+  {
+    "ratingId": "RAT021",
+    "attendanceId": "ATT031",
+    "score": 5,
+    "comment": "Excellent technique breakdown",
+    "ratingDate": "2026-06-09"
+  },
+  {
+    "ratingId": "RAT022",
+    "attendanceId": "ATT032",
+    "score": 5,
+    "comment": "Very motivating session",
+    "ratingDate": "2026-06-25"
+  },
+  {
+    "ratingId": "RAT023",
+    "attendanceId": "ATT033",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-06-23"
+  },
+  {
+    "ratingId": "RAT024",
+    "attendanceId": "ATT034",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-06-24"
+  },
+  {
+    "ratingId": "RAT025",
+    "attendanceId": "ATT036",
+    "score": 2,
+    "comment": "Hard to follow the combinations",
+    "ratingDate": "2026-07-09"
+  },
+  {
+    "ratingId": "RAT026",
+    "attendanceId": "ATT037",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-07-10"
+  },
+  {
+    "ratingId": "RAT027",
+    "attendanceId": "ATT038",
+    "score": 3,
+    "comment": "Okay overall, more partner drills please",
+    "ratingDate": "2026-07-10"
+  },
+  {
+    "ratingId": "RAT028",
+    "attendanceId": "ATT039",
+    "score": 5,
+    "comment": "Very motivating session",
+    "ratingDate": "2026-07-24"
+  },
+  {
+    "ratingId": "RAT029",
+    "attendanceId": "ATT040",
+    "score": 4,
+    "comment": "Solid class, a bit crowded",
+    "ratingDate": "2026-07-23"
+  },
+  {
+    "ratingId": "RAT030",
+    "attendanceId": "ATT041",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-07-23"
+  },
+  {
+    "ratingId": "RAT031",
+    "attendanceId": "ATT042",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-07-23"
+  },
+  {
+    "ratingId": "RAT032",
+    "attendanceId": "ATT044",
+    "score": 4,
+    "comment": "Good drills, well-structured warm-up",
+    "ratingDate": "2026-08-11"
+  },
+  {
+    "ratingId": "RAT033",
+    "attendanceId": "ATT051",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-09-11"
+  },
+  {
+    "ratingId": "RAT034",
+    "attendanceId": "ATT054",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-09-24"
+  },
+  {
+    "ratingId": "RAT035",
+    "attendanceId": "ATT055",
+    "score": 5,
+    "comment": "Very motivating session",
+    "ratingDate": "2026-10-10"
+  },
+  {
+    "ratingId": "RAT036",
+    "attendanceId": "ATT056",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-10-10"
+  },
+  {
+    "ratingId": "RAT037",
+    "attendanceId": "ATT057",
+    "score": 3,
+    "comment": "Okay overall, more partner drills please",
+    "ratingDate": "2026-10-11"
+  },
+  {
+    "ratingId": "RAT038",
+    "attendanceId": "ATT058",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-10-24"
+  },
+  {
+    "ratingId": "RAT039",
+    "attendanceId": "ATT061",
+    "score": 3,
+    "comment": "Okay overall, more partner drills please",
+    "ratingDate": "2026-11-11"
+  },
+  {
+    "ratingId": "RAT040",
+    "attendanceId": "ATT065",
+    "score": 5,
+    "comment": "Clear coaching and safe sparring",
+    "ratingDate": "2026-12-09"
+  },
+  {
+    "ratingId": "RAT041",
+    "attendanceId": "ATT066",
+    "score": 4,
+    "comment": "Good drills, well-structured warm-up",
+    "ratingDate": "2026-12-09"
+  },
+  {
+    "ratingId": "RAT042",
+    "attendanceId": "ATT067",
+    "score": 4,
+    "comment": "Helpful corrections throughout",
+    "ratingDate": "2026-12-07"
+  }
+]

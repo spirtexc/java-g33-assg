@@ -1,0 +1,56 @@
+[
+  {
+    "issueId": "FPR001",
+    "reportedByInstructorId": "USR002",
+    "facilityArea": "Training Mats",
+    "issueDescription": "Torn vinyl seam near east corner mat",
+    "reportedDate": "2026-11-25",
+    "issueStatus": "Reported",
+    "officerRemarks": "-"
+  },
+  {
+    "issueId": "FPR002",
+    "reportedByInstructorId": "USR006",
+    "facilityArea": "Air-Conditioning",
+    "issueDescription": "Unit 2 blowing warm air in main hall",
+    "reportedDate": "2026-11-20",
+    "issueStatus": "In Progress",
+    "officerRemarks": "Technician booked for 2026-12-12"
+  },
+  {
+    "issueId": "FPR003",
+    "reportedByInstructorId": "USR007",
+    "facilityArea": "Lighting",
+    "issueDescription": "Two ceiling lights flickering in Studio B",
+    "reportedDate": "2026-11-18",
+    "issueStatus": "Resolved",
+    "officerRemarks": "Replaced both LED tubes"
+  },
+  {
+    "issueId": "FPR004",
+    "reportedByInstructorId": "USR002",
+    "facilityArea": "Equipment",
+    "issueDescription": "Heavy bag chain anchor loose",
+    "reportedDate": "2026-12-04",
+    "issueStatus": "Reported",
+    "officerRemarks": "-"
+  },
+  {
+    "issueId": "FPR005",
+    "reportedByInstructorId": "USR006",
+    "facilityArea": "Room",
+    "issueDescription": "Water leak near changing room door",
+    "reportedDate": "2026-10-30",
+    "issueStatus": "Resolved",
+    "officerRemarks": "Pipe joint resealed by contractor"
+  },
+  {
+    "issueId": "FPR006",
+    "reportedByInstructorId": "USR007",
+    "facilityArea": "Training Mats",
+    "issueDescription": "Mat edges lifting in grappling area",
+    "reportedDate": "2026-12-07",
+    "issueStatus": "In Progress",
+    "officerRemarks": "Replacement tape ordered"
+  }
+]

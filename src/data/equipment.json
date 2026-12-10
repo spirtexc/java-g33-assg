@@ -1,0 +1,156 @@
+[
+  {
+    "unitId": "EQP001-U01",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Good",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP001-U02",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Good",
+    "availabilityStatus": "Under Repair"
+  },
+  {
+    "unitId": "EQP001-U03",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Good",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP001-U04",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Good",
+    "availabilityStatus": "Under Repair"
+  },
+  {
+    "unitId": "EQP001-U05",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Worn",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP001-U06",
+    "equipmentId": "EQP001",
+    "equipmentName": "Boxing Gloves 12oz",
+    "unitCondition": "Damaged",
+    "availabilityStatus": "Under Repair"
+  },
+  {
+    "unitId": "EQP002-U01",
+    "equipmentId": "EQP002",
+    "equipmentName": "Focus Mitts",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP002-U02",
+    "equipmentId": "EQP002",
+    "equipmentName": "Focus Mitts",
+    "unitCondition": "Good",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP002-U03",
+    "equipmentId": "EQP002",
+    "equipmentName": "Focus Mitts",
+    "unitCondition": "Worn",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP002-U04",
+    "equipmentId": "EQP002",
+    "equipmentName": "Focus Mitts",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP003-U01",
+    "equipmentId": "EQP003",
+    "equipmentName": "Kick Shield",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP003-U02",
+    "equipmentId": "EQP003",
+    "equipmentName": "Kick Shield",
+    "unitCondition": "Worn",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP003-U03",
+    "equipmentId": "EQP003",
+    "equipmentName": "Kick Shield",
+    "unitCondition": "Damaged",
+    "availabilityStatus": "Under Repair"
+  },
+  {
+    "unitId": "EQP004-U01",
+    "equipmentId": "EQP004",
+    "equipmentName": "Grappling Dummy",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP004-U02",
+    "equipmentId": "EQP004",
+    "equipmentName": "Grappling Dummy",
+    "unitCondition": "Good",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP005-U01",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP005-U02",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP005-U03",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP005-U04",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP005-U05",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Good",
+    "availabilityStatus": "Available"
+  },
+  {
+    "unitId": "EQP005-U06",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Worn",
+    "availabilityStatus": "In Use"
+  },
+  {
+    "unitId": "EQP005-U07",
+    "equipmentId": "EQP005",
+    "equipmentName": "Training Mat Panel",
+    "unitCondition": "Damaged",
+    "availabilityStatus": "Under Repair"
+  }
+]

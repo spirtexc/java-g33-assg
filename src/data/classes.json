@@ -1,0 +1,342 @@
+[
+  {
+    "classId": "CLS001",
+    "instructorId": "USR002",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-01-08",
+    "startTime": "09:00",
+    "capacity": 10,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS002",
+    "instructorId": "USR006",
+    "discipline": "Muay Thai",
+    "scheduleDate": "2026-01-22",
+    "startTime": "10:00",
+    "capacity": 10,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS003",
+    "instructorId": "USR007",
+    "discipline": "Krav Maga",
+    "scheduleDate": "2026-02-08",
+    "startTime": "14:00",
+    "capacity": 12,
+    "fee": 150.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS004",
+    "instructorId": "USR002",
+    "discipline": "Judo",
+    "scheduleDate": "2026-02-22",
+    "startTime": "18:00",
+    "capacity": 15,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS005",
+    "instructorId": "USR006",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-03-08",
+    "startTime": "19:00",
+    "capacity": 10,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS006",
+    "instructorId": "USR007",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-03-22",
+    "startTime": "20:00",
+    "capacity": 12,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS007",
+    "instructorId": "USR002",
+    "discipline": "Karate",
+    "scheduleDate": "2026-04-08",
+    "startTime": "09:00",
+    "capacity": 15,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS008",
+    "instructorId": "USR006",
+    "discipline": "Taekwondo",
+    "scheduleDate": "2026-04-22",
+    "startTime": "10:00",
+    "capacity": 15,
+    "fee": 90.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS009",
+    "instructorId": "USR007",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-05-08",
+    "startTime": "14:00",
+    "capacity": 12,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS010",
+    "instructorId": "USR002",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-05-22",
+    "startTime": "18:00",
+    "capacity": 8,
+    "fee": 120.0,
+    "classStatus": "Cancelled"
+  },
+  {
+    "classId": "CLS011",
+    "instructorId": "USR006",
+    "discipline": "Muay Thai",
+    "scheduleDate": "2026-06-08",
+    "startTime": "19:00",
+    "capacity": 12,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS012",
+    "instructorId": "USR007",
+    "discipline": "Krav Maga",
+    "scheduleDate": "2026-06-22",
+    "startTime": "20:00",
+    "capacity": 15,
+    "fee": 150.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS013",
+    "instructorId": "USR002",
+    "discipline": "Judo",
+    "scheduleDate": "2026-07-08",
+    "startTime": "09:00",
+    "capacity": 12,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS014",
+    "instructorId": "USR006",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-07-22",
+    "startTime": "10:00",
+    "capacity": 15,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS015",
+    "instructorId": "USR007",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-08-08",
+    "startTime": "14:00",
+    "capacity": 8,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS016",
+    "instructorId": "USR002",
+    "discipline": "Karate",
+    "scheduleDate": "2026-08-22",
+    "startTime": "18:00",
+    "capacity": 15,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS017",
+    "instructorId": "USR006",
+    "discipline": "Taekwondo",
+    "scheduleDate": "2026-09-08",
+    "startTime": "19:00",
+    "capacity": 12,
+    "fee": 90.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS018",
+    "instructorId": "USR007",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-09-22",
+    "startTime": "20:00",
+    "capacity": 12,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS019",
+    "instructorId": "USR002",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-10-08",
+    "startTime": "09:00",
+    "capacity": 10,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS020",
+    "instructorId": "USR006",
+    "discipline": "Muay Thai",
+    "scheduleDate": "2026-10-22",
+    "startTime": "10:00",
+    "capacity": 8,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS021",
+    "instructorId": "USR007",
+    "discipline": "Krav Maga",
+    "scheduleDate": "2026-11-08",
+    "startTime": "14:00",
+    "capacity": 8,
+    "fee": 150.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS022",
+    "instructorId": "USR002",
+    "discipline": "Judo",
+    "scheduleDate": "2026-11-22",
+    "startTime": "18:00",
+    "capacity": 12,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS023",
+    "instructorId": "USR006",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-12-06",
+    "startTime": "19:00",
+    "capacity": 12,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS024",
+    "instructorId": "USR007",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-12-08",
+    "startTime": "20:00",
+    "capacity": 10,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS025",
+    "instructorId": "USR002",
+    "discipline": "Karate",
+    "scheduleDate": "2026-12-08",
+    "startTime": "09:00",
+    "capacity": 8,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS026",
+    "instructorId": "USR006",
+    "discipline": "Taekwondo",
+    "scheduleDate": "2026-12-09",
+    "startTime": "10:00",
+    "capacity": 12,
+    "fee": 90.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS027",
+    "instructorId": "USR007",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2026-12-17",
+    "startTime": "14:00",
+    "capacity": 8,
+    "fee": 110.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS028",
+    "instructorId": "USR002",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2026-12-20",
+    "startTime": "18:00",
+    "capacity": 4,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS029",
+    "instructorId": "USR006",
+    "discipline": "Muay Thai",
+    "scheduleDate": "2026-12-23",
+    "startTime": "19:00",
+    "capacity": 10,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS030",
+    "instructorId": "USR007",
+    "discipline": "Krav Maga",
+    "scheduleDate": "2026-12-29",
+    "startTime": "20:00",
+    "capacity": 12,
+    "fee": 150.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS031",
+    "instructorId": "USR002",
+    "discipline": "Judo",
+    "scheduleDate": "2027-01-05",
+    "startTime": "09:00",
+    "capacity": 12,
+    "fee": 100.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS032",
+    "instructorId": "USR006",
+    "discipline": "Kickboxing",
+    "scheduleDate": "2027-01-12",
+    "startTime": "10:00",
+    "capacity": 8,
+    "fee": 110.0,
+    "classStatus": "Cancelled"
+  },
+  {
+    "classId": "CLS033",
+    "instructorId": "USR007",
+    "discipline": "Brazilian Jiu-Jitsu",
+    "scheduleDate": "2027-01-19",
+    "startTime": "14:00",
+    "capacity": 12,
+    "fee": 120.0,
+    "classStatus": "Available"
+  },
+  {
+    "classId": "CLS034",
+    "instructorId": "USR002",
+    "discipline": "Karate",
+    "scheduleDate": "2027-02-02",
+    "startTime": "18:00",
+    "capacity": 12,
+    "fee": 100.0,
+    "classStatus": "Available"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "userId": "USR000",
+    "username": "admin",
+    "passwordHash": "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
+    "role": "Administrator",
+    "fullName": "Farah Aziz",
+    "phone": "012-3456781",
+    "email": "admin@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR001",
+    "username": "manager",
+    "passwordHash": "buSkac1OkQU4R/XT/LYdvMkejw7xC+d0jaTEobo4LRc=",
+    "role": "Manager",
+    "fullName": "Wong Kar Ming",
+    "phone": "012-3456782",
+    "email": "manager@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR002",
+    "username": "instructor",
+    "passwordHash": "zy64lMxA9cbngZEAY4WSeKOyFKOhT+25yjNso5liuFY=",
+    "role": "Instructor",
+    "fullName": "Lee Wei Jie",
+    "phone": "013-2345678",
+    "email": "instructor@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR003",
+    "username": "facilities",
+    "passwordHash": "PFylVUov1Iy8xiMeVkc9KMpgfjxZ7lRRAuBnQOi7pHo=",
+    "role": "FacilitiesOfficer",
+    "fullName": "Nur Aina Hassan",
+    "phone": "014-3456789",
+    "email": "facilities@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR004",
+    "username": "attendance",
+    "passwordHash": "WjvLzvW05NBpz4HbQjpd5iTG0LwywifNMtS8nukUXsE=",
+    "role": "AttendanceOfficer",
+    "fullName": "Kumar Rajan",
+    "phone": "016-4567890",
+    "email": "attendance@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR005",
+    "username": "student",
+    "passwordHash": "JkyMOBvxbJgqTlmw3UxveAjFGgX2TDXbQsx4oqcodbs=",
+    "role": "Student",
+    "fullName": "Tan Mei Ling",
+    "phone": "017-5678901",
+    "email": "student@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR006",
+    "username": "inst_aisha",
+    "passwordHash": "HnxCzxRKeQe8bJCVqhKU119Quu1+p8ezVj4ox1SUjc8=",
+    "role": "Instructor",
+    "fullName": "Aisha Rahman",
+    "phone": "018-6789012",
+    "email": "inst_aisha@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR007",
+    "username": "inst_marcus",
+    "passwordHash": "J/FLthNEImRtC8mZrmz8N48r7lQWMlLeBUsAlHA3vMo=",
+    "role": "Instructor",
+    "fullName": "Marcus Lim",
+    "phone": "019-7890123",
+    "email": "inst_marcus@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR008",
+    "username": "stu_arif",
+    "passwordHash": "5yN2/e181eTTYgmCQFmZo1X8ataj3IQuXU7KfSbKbX0=",
+    "role": "Student",
+    "fullName": "Arif Hakim",
+    "phone": "011-12345678",
+    "email": "stu_arif@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR009",
+    "username": "stu_chloe",
+    "passwordHash": "qdoROBWOWCxM4xL+maEQhJFJOd1QLsu+/Jm7iqvzrpY=",
+    "role": "Student",
+    "fullName": "Chloe Ng",
+    "phone": "012-8901234",
+    "email": "stu_chloe@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR010",
+    "username": "stu_ravi",
+    "passwordHash": "wC7lhvNT5Uq6qvlT5SAu5rrjx1XeYgsNCDvq2M3xLlQ=",
+    "role": "Student",
+    "fullName": "Ravi Shankar",
+    "phone": "013-9012345",
+    "email": "stu_ravi@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR011",
+    "username": "stu_jason",
+    "passwordHash": "tBbhbQADfcOvg6anH4yd5hzBuprM2ldDRMgrYQ4VVAw=",
+    "role": "Student",
+    "fullName": "Jason Ong",
+    "phone": "014-0123456",
+    "email": "stu_jason@sdams.my",
+    "accountStatus": "Inactive"
+  },
+  {
+    "userId": "USR012",
+    "username": "admin2",
+    "passwordHash": "HBQrLQGqNOmja95IBkWlf9aeFBVdrPq1o/kle3f9yNg=",
+    "role": "Administrator",
+    "fullName": "Daniel Yap",
+    "phone": "015-1234567",
+    "email": "admin2@sdams.my",
+    "accountStatus": "Active"
+  },
+  {
+    "userId": "USR013",
+    "username": "inst_old",
+    "passwordHash": "5Jod6De0ZOgAAEnTASqPZbFf3mBZdwPGWd6W6nSh5Yg=",
+    "role": "Instructor",
+    "fullName": "Hafiz Osman",
+    "phone": "016-2345678",
+    "email": "inst_old@sdams.my",
+    "accountStatus": "Inactive"
+  }
+]
