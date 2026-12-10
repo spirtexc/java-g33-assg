@@ -2,15 +2,477 @@
   {
     "attendanceId": "ATT001",
     "bookingId": "BKG001",
-    "attendanceStatus": "Present",
-    "recordedDate": "2026-12-01",
-    "remarks": "On time"
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-01-08",
+    "remarks": "Arrived 10 mins late"
   },
   {
     "attendanceId": "ATT002",
+    "bookingId": "BKG002",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-01-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT003",
+    "bookingId": "BKG003",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-01-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT004",
+    "bookingId": "BKG004",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-01-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT005",
     "bookingId": "BKG005",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-01-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT006",
+    "bookingId": "BKG006",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-01-22",
+    "remarks": "Informed sick leave"
+  },
+  {
+    "attendanceId": "ATT007",
+    "bookingId": "BKG007",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-01-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT008",
+    "bookingId": "BKG008",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-02-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT009",
+    "bookingId": "BKG009",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-02-08",
+    "remarks": "No show"
+  },
+  {
+    "attendanceId": "ATT010",
+    "bookingId": "BKG010",
     "attendanceStatus": "Late",
-    "recordedDate": "2026-12-01",
+    "recordedDate": "2026-02-08",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT011",
+    "bookingId": "BKG011",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-02-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT012",
+    "bookingId": "BKG012",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-02-22",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT013",
+    "bookingId": "BKG013",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-02-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT014",
+    "bookingId": "BKG014",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-03-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT015",
+    "bookingId": "BKG015",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-03-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT016",
+    "bookingId": "BKG016",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-03-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT017",
+    "bookingId": "BKG017",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-03-22",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT018",
+    "bookingId": "BKG018",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-04-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT019",
+    "bookingId": "BKG019",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-04-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT020",
+    "bookingId": "BKG020",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-04-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT021",
+    "bookingId": "BKG021",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-04-22",
+    "remarks": "Informed sick leave"
+  },
+  {
+    "attendanceId": "ATT022",
+    "bookingId": "BKG022",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-04-22",
     "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT023",
+    "bookingId": "BKG023",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-04-22",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT024",
+    "bookingId": "BKG024",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-04-22",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT025",
+    "bookingId": "BKG025",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-05-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT026",
+    "bookingId": "BKG026",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-05-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT027",
+    "bookingId": "BKG027",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-05-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT028",
+    "bookingId": "BKG030",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT029",
+    "bookingId": "BKG031",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT030",
+    "bookingId": "BKG032",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT031",
+    "bookingId": "BKG033",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-06-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT032",
+    "bookingId": "BKG034",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-22",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT033",
+    "bookingId": "BKG035",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT034",
+    "bookingId": "BKG036",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-06-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT035",
+    "bookingId": "BKG037",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-06-22",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT036",
+    "bookingId": "BKG038",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT037",
+    "bookingId": "BKG039",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT038",
+    "bookingId": "BKG040",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT039",
+    "bookingId": "BKG041",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT040",
+    "bookingId": "BKG042",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT041",
+    "bookingId": "BKG043",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-07-22",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT042",
+    "bookingId": "BKG044",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-07-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT043",
+    "bookingId": "BKG045",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-08-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT044",
+    "bookingId": "BKG046",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-08-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT045",
+    "bookingId": "BKG047",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-08-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT046",
+    "bookingId": "BKG048",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-08-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT047",
+    "bookingId": "BKG049",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-08-22",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT048",
+    "bookingId": "BKG050",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-08-22",
+    "remarks": "No show"
+  },
+  {
+    "attendanceId": "ATT049",
+    "bookingId": "BKG051",
+    "attendanceStatus": "Absent",
+    "recordedDate": "2026-09-08",
+    "remarks": "No show"
+  },
+  {
+    "attendanceId": "ATT050",
+    "bookingId": "BKG052",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-09-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT051",
+    "bookingId": "BKG053",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-09-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT052",
+    "bookingId": "BKG054",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-09-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT053",
+    "bookingId": "BKG055",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-09-22",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT054",
+    "bookingId": "BKG056",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-09-22",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT055",
+    "bookingId": "BKG057",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-10-08",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT056",
+    "bookingId": "BKG058",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-10-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT057",
+    "bookingId": "BKG059",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-10-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT058",
+    "bookingId": "BKG060",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-10-22",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT059",
+    "bookingId": "BKG061",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-10-22",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT060",
+    "bookingId": "BKG062",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-10-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT061",
+    "bookingId": "BKG063",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-11-08",
+    "remarks": "On time"
+  },
+  {
+    "attendanceId": "ATT062",
+    "bookingId": "BKG064",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-11-08",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT063",
+    "bookingId": "BKG065",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-11-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT064",
+    "bookingId": "BKG066",
+    "attendanceStatus": "Present",
+    "recordedDate": "2026-11-22",
+    "remarks": "-"
+  },
+  {
+    "attendanceId": "ATT065",
+    "bookingId": "BKG067",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-06",
+    "remarks": "Arrived 15 mins late"
+  },
+  {
+    "attendanceId": "ATT066",
+    "bookingId": "BKG068",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-06",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT067",
+    "bookingId": "BKG069",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-06",
+    "remarks": "Arrived 10 mins late"
+  },
+  {
+    "attendanceId": "ATT068",
+    "bookingId": "BKG070",
+    "attendanceStatus": "Late",
+    "recordedDate": "2026-12-06",
+    "remarks": "Arrived 15 mins late"
   }
 ]
