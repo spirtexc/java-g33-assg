@@ -167,7 +167,7 @@ public class login extends javax.swing.JFrame {
             new Manager(user).setVisible(true);
         } else if (role.equalsIgnoreCase("admin") || role.equalsIgnoreCase("Administrator")){
             this.dispose();   
-            //new Admin().setVisible(true);
+            new AdminMenu(user).setVisible(true);
         } else if (role.equalsIgnoreCase("instructor")) {
             this.dispose();
             new InstructorMenu(user).setVisible(true);
@@ -177,6 +177,9 @@ public class login extends javax.swing.JFrame {
         } else if (role.equalsIgnoreCase("student")) {
             this.dispose();
             new g33_assg.StudentForms.StudentMain(user.getFullName(), user.getUserId());
+        } else if (role.equalsIgnoreCase("FacilitiesOfficer")) {
+            this.dispose();
+            new FacilitiesOfficerMenu(user).setVisible(true);
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Login success, role: " + role);
         }
