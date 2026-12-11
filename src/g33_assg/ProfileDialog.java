@@ -319,7 +319,7 @@ public class ProfileDialog extends javax.swing.JDialog {
             return;
         }
         if (!Utility.isValidPhone(phone)) {
-            JOptionPane.showMessageDialog(this, "Phone must look like 012-3456789.3 number with - and 9 number behind  ");
+            JOptionPane.showMessageDialog(this, "Phone must look like 012-3456789.start with 0 then 7-8 digits after the -");
             return;
         }
         if (!Utility.isValidEmail(email)) {
