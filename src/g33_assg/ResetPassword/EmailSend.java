@@ -44,7 +44,7 @@ public class EmailSend {
         message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
         message.setSubject("SDAMS password reset");
         message.setText("Hi " + fullName + ",\n\n"
-                + "Your SDAMS password has been reset by the Manager.\n"
+                + "Your SDAMS password has been reset.\n"
                 + "Your new password is: " + newPassword + "\n\n"
                 + "Please keep it private.\n");
 
