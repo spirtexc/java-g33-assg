@@ -254,7 +254,7 @@ public class AdminMenu extends javax.swing.JFrame {
             }
             String newPassword = EmailSend.generatePassword();
             try {
-                EmailSend.sendNewPassword(target.getEmail(), target.getFullName(), newPassword);
+                EmailSend.sendNewPassword(currentUser.getRole(),target.getEmail(), target.getFullName(), newPassword,"reset");
             } catch (Exception sendError) {
                 JOptionPane.showMessageDialog(this,
                         "The email could not be sent, so the password was not changed:\n" + sendError.getMessage(), "Email failed", JOptionPane.ERROR_MESSAGE);
@@ -270,7 +270,7 @@ public class AdminMenu extends javax.swing.JFrame {
 
     private void emailFirstPassword(String email, String fullName, String password) {
         try {
-            EmailSend.sendNewPassword(email, fullName, password);
+            EmailSend.sendNewPassword(currentUser.getRole(), email, fullName, password, "create");
             popup("Login details sent to " + email + ".");
         } catch (Exception sendError) {
             alertUser("The account was created, but the email could not be sent:\n" + sendError.getMessage()

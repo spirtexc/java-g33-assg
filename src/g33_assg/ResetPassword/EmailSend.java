@@ -22,7 +22,7 @@ public class EmailSend {
 
     
     //https://cli.nylas.com/guides/send-email-java to know how this code works
-    public static void sendNewPassword(String toEmail, String fullName, String newPassword) throws Exception {
+    public static void sendNewPassword(String fromRole, String toEmail, String fullName, String newPassword ,String action) throws Exception {
         String from = Env.require("GMAIL_USER");
         String appPassword = Env.require("GMAIL_APP_PASSWORD");
 
@@ -42,12 +42,21 @@ public class EmailSend {
         Message message = new MimeMessage(session);
         message.setFrom(new InternetAddress(from, "SDAMS"));
         message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
+        if (action.equals("reset")){
         message.setSubject("SDAMS password reset");
         message.setText("Hi " + fullName + ",\n\n"
-                + "Your SDAMS password has been reset.\n"
+                + "Your SDAMS password has been reset by " + fromRole + ".\n" 
                 + "Your new password is: " + newPassword + "\n\n"
                 + "Please keep it private.\n");
-
+        }else if (action.equals("create")){
+            message.setSubject("SDAMS account created");
+                message.setText("Hi " + fullName + ",\n\n"
+                + "Your SDAMS account has been created by " + fromRole + ".\n" 
+                + "Your password is: " + newPassword + "\n\n"
+                + "Please keep it private.\n");
+        } else {
+            throw new IllegalArgumentException("Unknown email action: " + action);
+        }
         Transport.send(message);
     }
     public static String generatePassword() {
