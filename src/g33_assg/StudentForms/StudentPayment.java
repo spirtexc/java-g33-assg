@@ -84,12 +84,9 @@ public class StudentPayment extends javax.swing.JFrame {
         {
                 for (LoadTables.ClassBooked b : booked)
                 {
-                    if (!p.paymentStatus().equals("Refunded") && !p.paymentStatus().equals("Paid"))
+                    if (b.studentId().equals(id) && b.bookingId().equals(p.bookingId()) && !p.paymentStatus().equals("Refunded"))
                     {
-                        if (b.studentId().equals(id) && b.bookingId().equals(p.bookingId()) && !p.paymentStatus().equals("Refunded"))
-                        {
-                            cmbPayment.addItem(p.paymentId());
-                        }
+                        cmbPayment.addItem(p.paymentId());
                     }
                 }
             }

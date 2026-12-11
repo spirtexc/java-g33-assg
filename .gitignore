@@ -8,3 +8,5 @@ nbproject/private/
 hs_err_pid*.log
 .DS_Store
 Thumbs.db
+.env
+.vs/
