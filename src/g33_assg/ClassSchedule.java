@@ -195,8 +195,8 @@ public class ClassSchedule {
     
     public static ClassSchedule checkClash(List<ClassSchedule> all, String instructorId, String date, String time, String ignoreClassId){
         for (ClassSchedule c : all){
-            if (!c.getInstructorId().equals(instructorId)
-                && "Cancelled".equals(c.getClassStatus())
+            if (c.getInstructorId().equals(instructorId)
+                && !"Cancelled".equals(c.getClassStatus())
                 && !c.getClassId().equals(ignoreClassId)
                 && c.getScheduleDate().equals(date)
                 && c.getStartTime().equals(time)){
