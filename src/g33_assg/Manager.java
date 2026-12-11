@@ -799,7 +799,7 @@ public class Manager extends javax.swing.JFrame {
             }
             String newPassword = EmailSend.generatePassword();
             try {
-                EmailSend.sendNewPassword(txtEmail.getText().trim(), txtFullName.getText().trim(), newPassword);
+                EmailSend.sendNewPassword(currentUser.getRole(), txtEmail.getText().trim(), txtFullName.getText().trim(), newPassword, "create");
             } catch (Exception sendError) {
                 JOptionPane.showMessageDialog(this,
                         "The email could not be sent, so the administrator was not added:\n" + sendError.getMessage(),
@@ -929,8 +929,8 @@ public class Manager extends javax.swing.JFrame {
                 return;
             }
             String newPassword = EmailSend.generatePassword();
-            try {
-                EmailSend.sendNewPassword(target.getEmail(), target.getFullName(), newPassword);
+            try {         
+                EmailSend.sendNewPassword(currentUser.getRole(),target.getEmail(), target.getFullName(), newPassword,"reset");
             } catch (Exception sendError) {
                 JOptionPane.showMessageDialog(this,
                         "The email could not be sent, so the password was not changed:\n" + sendError.getMessage(), "Email failed", JOptionPane.ERROR_MESSAGE);
