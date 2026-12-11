@@ -40,7 +40,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         this.instructorId = instructorId;
         initComponents();
         setLocationRelativeTo(null);
-        lblWelcome.setText(" Welcome to " + fullName + " menu!");
+        lblWelcome.setText(" Welcome to instructor menu! " + fullName);
         tblIssues.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblClasses.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         loadIssueTable();
@@ -832,7 +832,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         String issueId = tblIssues.getValueAt(row, 0).toString();
         
         int answer = JOptionPane.showConfirmDialog(this, "Delete issue " + issueId + "?", "Confirm delete", JOptionPane.YES_NO_OPTION);
-        if (answer != JOptionPane.YES_NO_OPTION){
+        if (answer != JOptionPane.YES_OPTION){
             return;
         }
         
@@ -889,7 +889,7 @@ public class InstructorMenu extends javax.swing.JFrame {
             ClassSchedule clash = ClassSchedule.checkClash(all, instructorId, date.toString(), time.toString(), "");
             if (clash != null){
                 JOptionPane.showMessageDialog(this, "This time clash with " + clash.getClassId() + " | " + clash.getDiscipline()
-                                              + " | " + clash.getStartTime(), "Schedule Crash", JOptionPane.WARNING_MESSAGE);
+                                              + " | " + clash.getStartTime(), "Schedule Clash", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             
@@ -954,7 +954,7 @@ public class InstructorMenu extends javax.swing.JFrame {
             }
             
             int answer = JOptionPane.showConfirmDialog(this, "Cancel class " + classId + "?\n" + "Any bookings will be cancelled and payments will refunded.","Confirm cancel", JOptionPane.YES_NO_OPTION);
-            if (answer != JOptionPane.YES_NO_OPTION){
+            if (answer != JOptionPane.YES_OPTION){
                 return;
             }
             
