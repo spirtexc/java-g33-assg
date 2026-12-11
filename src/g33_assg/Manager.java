@@ -7,6 +7,7 @@ package g33_assg;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
+import g33_assg.ResetPassword.EmailSend;
 import java.io.IOException;
 import javax.swing.table.DefaultTableModel;
 /**
@@ -33,7 +34,6 @@ public class Manager extends javax.swing.JFrame {
                 cbStatus.setSelectedIndex(i);
             }
         }
-        pwdPassword.setText("");
         });
         adminSearch();
         loadYears();
@@ -70,7 +70,6 @@ public class Manager extends javax.swing.JFrame {
         lblUsername = new javax.swing.JLabel();
         txtUsername = new javax.swing.JTextField();
         lblPassword = new javax.swing.JLabel();
-        pwdPassword = new javax.swing.JPasswordField();
         lblFullName = new javax.swing.JLabel();
         txtFullName = new javax.swing.JTextField();
         lblPhone = new javax.swing.JLabel();
@@ -84,6 +83,7 @@ public class Manager extends javax.swing.JFrame {
         btnUpdate = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
+        btnResetPass = new javax.swing.JButton();
         pnlStaff = new javax.swing.JPanel();
         pnlStaffFilter = new javax.swing.JPanel();
         lblStaffRole = new javax.swing.JLabel();
@@ -183,7 +183,6 @@ public class Manager extends javax.swing.JFrame {
 
         pnlAdminLeft.add(pnlAdminSearch, java.awt.BorderLayout.PAGE_START);
 
-
         tblAdmin.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -252,29 +251,21 @@ public class Manager extends javax.swing.JFrame {
         lblPassword.setText("Password");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridy = 12;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         pnlAdminFields.add(lblPassword, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
-        pnlAdminFields.add(pwdPassword, gridBagConstraints);
 
         lblFullName.setText("Full Name *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         pnlAdminFields.add(lblFullName, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
@@ -284,13 +275,13 @@ public class Manager extends javax.swing.JFrame {
         lblPhone.setText("Phone *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         pnlAdminFields.add(lblPhone, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
@@ -300,13 +291,13 @@ public class Manager extends javax.swing.JFrame {
         lblEmail.setText("Email *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridy = 8;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         pnlAdminFields.add(lblEmail, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridy = 8;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
@@ -316,7 +307,7 @@ public class Manager extends javax.swing.JFrame {
         lblStatus.setText("Status");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         pnlAdminFields.add(lblStatus, gridBagConstraints);
@@ -329,7 +320,7 @@ public class Manager extends javax.swing.JFrame {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridy = 10;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
@@ -378,6 +369,17 @@ public class Manager extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(14, 6, 6, 6);
         pnlAdminFields.add(pnlAdminButtons, gridBagConstraints);
+
+        btnResetPass.setText("Reset Password");
+        btnResetPass.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetPassActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 12;
+        pnlAdminFields.add(btnResetPass, gridBagConstraints);
 
         pnlAdminForm.add(pnlAdminFields, java.awt.BorderLayout.PAGE_START);
 
@@ -647,6 +649,11 @@ public class Manager extends javax.swing.JFrame {
     private void btnRevenueRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevenueRefreshActionPerformed
         revenueSearch();
     }//GEN-LAST:event_btnRevenueRefreshActionPerformed
+
+    private void btnResetPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetPassActionPerformed
+        resetPass();
+       
+    }//GEN-LAST:event_btnResetPassActionPerformed
     public void adminSearch(){ 
         try {
             List<Users.User> all = Users.load();
@@ -763,21 +770,33 @@ public class Manager extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "A record is selected. Press Clear first to add a new administrator.");
             return;
         }
-        if (txtUsername.getText().trim().isEmpty() || pwdPassword.getPassword().length == 0
-                || txtFullName.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Username, password and full name are required.");
+        if (txtUsername.getText().trim().isEmpty() || txtFullName.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Username and full name are required.");
             return;
         }
         if (!checkPhoneEmail()) {
             return;
         }
         try {
-            boolean ok = Users.add(txtUsername.getText().trim(), new String(pwdPassword.getPassword()), "Administrator",txtFullName.getText().trim(), txtPhone.getText().trim(), txtEmail.getText().trim());
+            if (Users.findByName(Users.load(), txtUsername.getText().trim()) != null) {
+                JOptionPane.showMessageDialog(this, "Username already exists.");
+                return;
+            }
+            String newPassword = EmailSend.generatePassword();
+            try {
+                EmailSend.sendNewPassword(txtEmail.getText().trim(), txtFullName.getText().trim(), newPassword);
+            } catch (Exception sendError) {
+                JOptionPane.showMessageDialog(this,
+                        "The email could not be sent, so the administrator was not added:\n" + sendError.getMessage(),
+                        "Email failed", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            boolean ok = Users.add(txtUsername.getText().trim(), newPassword, "Administrator",txtFullName.getText().trim(), txtPhone.getText().trim(), txtEmail.getText().trim());
             if (!ok) {
                 JOptionPane.showMessageDialog(this, "Username already exists.");
                 return;
             }
-            JOptionPane.showMessageDialog(this, "Administrator added.");
+            JOptionPane.showMessageDialog(this, "Administrator added. Password sent to " + txtEmail.getText().trim() + ".");
             clearForm();
             adminSearch();
         } catch (Exception ex) {
@@ -800,9 +819,7 @@ public class Manager extends javax.swing.JFrame {
         }
         try {
             boolean ok = Users.update(id,
-                    txtUsername.getText().trim(), new String(pwdPassword.getPassword()),
-                    txtFullName.getText().trim(), txtPhone.getText().trim(),
-                    txtEmail.getText().trim(), (String) cbStatus.getSelectedItem());
+                    txtUsername.getText().trim(), "",txtFullName.getText().trim(), txtPhone.getText().trim(), txtEmail.getText().trim(), (String) cbStatus.getSelectedItem());
             if (!ok) {
                 JOptionPane.showMessageDialog(this, "Administrator " + id + " not found.");
                 return;
@@ -878,12 +895,43 @@ public class Manager extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Cannot read booking or payment file");
         }
     }
-
+    public void resetPass(){
+        //send email try if got time 
+        String id = txtUserId.getText().trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select an administrator first.");
+            return;
+        }
+        try {
+            Users.User target = Users.findById(Users.load(), id);
+            if (target == null) {
+                JOptionPane.showMessageDialog(this, "Administrator " + id + " not found.");
+                return;
+            }
+            int choice = JOptionPane.showConfirmDialog(this,
+                    "Reset the password of " + target.getFullName() + " and send it to " + target.getEmail() + "?", "Reset Password", JOptionPane.YES_NO_OPTION);
+            if (choice != JOptionPane.YES_OPTION) {
+                return;
+            }
+            String newPassword = EmailSend.generatePassword();
+            try {
+                EmailSend.sendNewPassword(target.getEmail(), target.getFullName(), newPassword);
+            } catch (Exception sendError) {
+                JOptionPane.showMessageDialog(this,
+                        "The email could not be sent, so the password was not changed:\n" + sendError.getMessage(), "Email failed", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            Users.update(target.getUserId(), target.getUsername(), newPassword,
+                    target.getFullName(), target.getPhone(), target.getEmail(), target.getAccountStatus());
+            JOptionPane.showMessageDialog(this, "New password sent to " + target.getEmail() + ".");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
     private void clearForm() {
         tblAdmin.clearSelection();
         txtUserId.setText("");
         txtUsername.setText("");
-        pwdPassword.setText("");
         txtFullName.setText("");
         txtPhone.setText("");
         txtEmail.setText("");
@@ -904,6 +952,7 @@ public class Manager extends javax.swing.JFrame {
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnResetPass;
     private javax.swing.JButton btnRevenueRefresh;
     private javax.swing.JButton btnStaffReset;
     private javax.swing.JButton btnStaffSearch;
@@ -951,7 +1000,6 @@ public class Manager extends javax.swing.JFrame {
     private javax.swing.JPanel pnlStaff;
     private javax.swing.JPanel pnlStaffFilter;
     private javax.swing.JPanel pnlStaffSummary;
-    private javax.swing.JPasswordField pwdPassword;
     private javax.swing.JScrollPane spAdmin;
     private javax.swing.JScrollPane spRevenue;
     private javax.swing.JScrollPane spStaff;
