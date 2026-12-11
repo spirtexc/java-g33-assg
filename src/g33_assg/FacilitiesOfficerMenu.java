@@ -20,8 +20,11 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
         this(null);
     }
 
+    private Users.User currentUser;
+
     public FacilitiesOfficerMenu(Users.User user) {
         initComponents();
+        currentUser = user;
         eqGrid.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         fpGrid.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         eqGrid.getSelectionModel().addListSelectionListener(new RowWatcher(true));
@@ -188,6 +191,23 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
         }
     }
 
+    public void openProfile() {
+        if (currentUser == null) {
+            JOptionPane.showMessageDialog(this, "No user is logged in.");
+            return;
+        }
+        new ProfileDialog(this, currentUser).setVisible(true);
+        try {
+            Users.User updated = Users.findById(Users.load(), currentUser.getUserId());
+            if (updated != null) {
+                currentUser = updated;
+                headingTag.setText("Logged in as " + currentUser.getFullName());
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Cannot read user file");
+        }
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -196,6 +216,7 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
         headerWrap = new javax.swing.JPanel();
         headingTag = new javax.swing.JLabel();
         headerRightWrap = new javax.swing.JPanel();
+        profileBtn = new javax.swing.JButton();
         signOutBtn = new javax.swing.JButton();
         tabStrip = new javax.swing.JTabbedPane();
         equipmentWrap = new javax.swing.JPanel();
@@ -277,6 +298,14 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
 
         headerRightWrap.setOpaque(false);
         headerRightWrap.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+
+        profileBtn.setText("Profile");
+        profileBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                profileBtnActionPerformed(evt);
+            }
+        });
+        headerRightWrap.add(profileBtn);
 
         signOutBtn.setText("Logout");
         signOutBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -970,6 +999,10 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
         fillStGrid();
     }//GEN-LAST:event_stResetBtnActionPerformed
 
+    private void profileBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileBtnActionPerformed
+        openProfile();
+    }//GEN-LAST:event_profileBtnActionPerformed
+
     private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
         if (JOptionPane.showConfirmDialog(this, "Sign out now?", "Logout", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
             dispose();
@@ -1070,6 +1103,7 @@ public class FacilitiesOfficerMenu extends javax.swing.JFrame {
     private javax.swing.JLabel remarksTag;
     private javax.swing.JLabel reportedByTag;
     private javax.swing.JLabel reportedDateTag;
+    private javax.swing.JButton profileBtn;
     private javax.swing.JButton signOutBtn;
     private javax.swing.JComboBox<String> stFilterCombo;
     private javax.swing.JButton stFindBtn;
