@@ -22,6 +22,7 @@ import javax.swing.table.DefaultTableModel;
 public class InstructorMenu extends javax.swing.JFrame {
     
     private String instructorId;
+    private Users.User currentUser;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InstructorMenu.class.getName());
 
@@ -34,13 +35,14 @@ public class InstructorMenu extends javax.swing.JFrame {
     
     public InstructorMenu(Users.User user) {
         this(user.getUserId(), user.getFullName());
+        currentUser = user;
     }
     
     public InstructorMenu(String instructorId, String fullName) {
         this.instructorId = instructorId;
         initComponents();
         setLocationRelativeTo(null);
-        lblWelcome.setText(" Welcome to instructor menu! " + fullName);
+        lblLogIn.setText("Logged in as " + fullName);
         tblIssues.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblClasses.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         loadIssueTable();
@@ -84,7 +86,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         lblFee = new javax.swing.JLabel();
         btnAdd = new javax.swing.JButton();
         btnUpdateClass = new javax.swing.JButton();
-        btnCancel = new javax.swing.JButton();
+        btnCancelClass = new javax.swing.JButton();
         btnClearClass = new javax.swing.JButton();
         txtClassSearch = new javax.swing.JTextField();
         btnSearchClass = new javax.swing.JButton();
@@ -120,6 +122,8 @@ public class InstructorMenu extends javax.swing.JFrame {
         btnShowRating = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         tblRatings = new javax.swing.JTable();
+        btnProfile = new javax.swing.JButton();
+        lblLogIn = new javax.swing.JLabel();
 
         jMenuItem1.setText("jMenuItem1");
 
@@ -133,7 +137,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         setResizable(false);
 
         lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblWelcome.setText("Welcome");
+        lblWelcome.setText("Welcome to instructor menu!");
 
         btnLogOut.setText("Log Out");
         btnLogOut.addActionListener(this::btnLogOutActionPerformed);
@@ -191,8 +195,8 @@ public class InstructorMenu extends javax.swing.JFrame {
         btnUpdateClass.setText("Update");
         btnUpdateClass.addActionListener(this::btnUpdateClassActionPerformed);
 
-        btnCancel.setText("Cancel");
-        btnCancel.addActionListener(this::btnCancelActionPerformed);
+        btnCancelClass.setText("Cancel Class");
+        btnCancelClass.addActionListener(this::btnCancelClassActionPerformed);
 
         btnClearClass.setText("Clear");
         btnClearClass.addActionListener(this::btnClearClassActionPerformed);
@@ -253,10 +257,10 @@ public class InstructorMenu extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btnUpdateClass)
                         .addGap(18, 18, 18)
-                        .addComponent(btnCancel)
+                        .addComponent(btnCancelClass)
                         .addGap(18, 18, 18)
                         .addComponent(btnClearClass)))
-                .addContainerGap(64, Short.MAX_VALUE))
+                .addContainerGap(101, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -290,7 +294,7 @@ public class InstructorMenu extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAdd)
                     .addComponent(btnUpdateClass)
-                    .addComponent(btnCancel)
+                    .addComponent(btnCancelClass)
                     .addComponent(btnClearClass))
                 .addGap(19, 19, 19))
         );
@@ -404,7 +408,7 @@ public class InstructorMenu extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addGap(0, 35, Short.MAX_VALUE))
+                .addGap(0, 72, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(139, 139, 139)
                 .addComponent(btnReport)
@@ -539,6 +543,11 @@ public class InstructorMenu extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Rating", jPanel3);
 
+        btnProfile.setText("My Profile");
+        btnProfile.addActionListener(this::btnProfileActionPerformed);
+
+        lblLogIn.setText("Logged in as ");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -548,8 +557,12 @@ public class InstructorMenu extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jTabbedPane1)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 520, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnProfile)
+                        .addGap(18, 18, 18)
                         .addComponent(btnLogOut)))
                 .addContainerGap())
         );
@@ -559,7 +572,9 @@ public class InstructorMenu extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblWelcome)
-                    .addComponent(btnLogOut))
+                    .addComponent(btnLogOut)
+                    .addComponent(btnProfile)
+                    .addComponent(lblLogIn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jTabbedPane1))
         );
@@ -926,7 +941,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tblClassesMouseClicked
 
-    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+    private void btnCancelClassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelClassActionPerformed
         int row = tblClasses.getSelectedRow();
         if (row == -1){
             JOptionPane.showMessageDialog(this, "Please select a class from the table.");
@@ -966,7 +981,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         } catch (IOException e){
             JOptionPane.showMessageDialog(this, "Cannot cancel the class: " + e.getMessage(), "error", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnCancelActionPerformed
+    }//GEN-LAST:event_btnCancelClassActionPerformed
 
     private void btnShowClassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowClassActionPerformed
         txtClassSearch.setText("");
@@ -996,6 +1011,10 @@ public class InstructorMenu extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbScoresActionPerformed
 
+    private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
+        openProfile();
+    }//GEN-LAST:event_btnProfileActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1023,12 +1042,13 @@ public class InstructorMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
-    private javax.swing.JButton btnCancel;
+    private javax.swing.JButton btnCancelClass;
     private javax.swing.JButton btnClearClass;
     private javax.swing.JButton btnClearFP;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnFilter;
     private javax.swing.JButton btnLogOut;
+    private javax.swing.JButton btnProfile;
     private javax.swing.JButton btnReport;
     private javax.swing.JButton btnSearchClass;
     private javax.swing.JButton btnSearchFP;
@@ -1064,6 +1084,7 @@ public class InstructorMenu extends javax.swing.JFrame {
     private javax.swing.JLabel lblFacilityArea;
     private javax.swing.JLabel lblFee;
     private javax.swing.JLabel lblIssueID;
+    private javax.swing.JLabel lblLogIn;
     private javax.swing.JLabel lblRemark;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblStatusResult;
@@ -1138,7 +1159,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         spnCapacity.setEnabled(editable);
         txtFee.setEditable(editable);
         btnUpdateClass.setEnabled(editable);
-        btnCancel.setEnabled(editable);
+        btnCancelClass.setEnabled(editable);
         btnAdd.setEnabled(false);
     }
     private void clearClassForm(){
@@ -1162,7 +1183,7 @@ public class InstructorMenu extends javax.swing.JFrame {
         txtFee.setEditable(true);
         btnAdd.setEnabled(true);
         btnUpdateClass.setEnabled(false);
-        btnCancel.setEnabled(false);
+        btnCancelClass.setEnabled(false);
 
         tblClasses.clearSelection();
     }
@@ -1324,6 +1345,25 @@ public class InstructorMenu extends javax.swing.JFrame {
         }else {
             double average = (double) sum / total;
             lblAverage.setText(String.format("Average score: %.1f / 5", average));
+        }
+    }
+    
+    
+    //Update own profile
+    public void openProfile() {
+        if (currentUser == null) {
+            JOptionPane.showMessageDialog(this, "No user is logged in.");
+            return;
+        }
+        new ProfileDialog(this, currentUser).setVisible(true);
+        try {
+            Users.User updated = Users.findById(Users.load(), currentUser.getUserId());
+            if (updated != null) {
+                currentUser = updated;
+                lblLogIn.setText("Logged in as " + currentUser.getFullName());
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Cannot read user file");
         }
     }
 }
