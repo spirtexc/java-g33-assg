@@ -6,7 +6,8 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-
+import g33_assg.ResetPassword.EmailSend;
+import g33_assg.ResetPassword.Env;
 /**
  *
  * @author dacon
@@ -21,8 +22,11 @@ public class AdminMenu extends javax.swing.JFrame {
         this(null);
     }
 
+    private Users.User currentUser;
+
     public AdminMenu(Users.User user) {
         initComponents();
+        currentUser = user;
         sfGrid.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         sdGrid.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         sfGrid.getSelectionModel().addListSelectionListener(new RowWatcher(true));
@@ -141,7 +145,6 @@ public class AdminMenu extends javax.swing.JFrame {
             }
             sfIdInput.setText(account.getUserId());
             sfUsernameInput.setText(account.getUsername());
-            sfPasswordInput.setText("");
             sfNameInput.setText(account.getFullName());
             sfPhoneInput.setText(account.getPhone());
             sfEmailInput.setText(account.getEmail());
@@ -156,7 +159,6 @@ public class AdminMenu extends javax.swing.JFrame {
         sfGrid.clearSelection();
         sfIdInput.setText("");
         sfUsernameInput.setText("");
-        sfPasswordInput.setText("");
         sfNameInput.setText("");
         sfPhoneInput.setText("");
         sfEmailInput.setText("");
@@ -197,7 +199,6 @@ public class AdminMenu extends javax.swing.JFrame {
             }
             sdIdInput.setText(account.getUserId());
             sdUsernameInput.setText(account.getUsername());
-            sdPasswordInput.setText("");
             sdNameInput.setText(account.getFullName());
             sdPhoneInput.setText(account.getPhone());
             sdEmailInput.setText(account.getEmail());
@@ -211,11 +212,70 @@ public class AdminMenu extends javax.swing.JFrame {
         sdGrid.clearSelection();
         sdIdInput.setText("");
         sdUsernameInput.setText("");
-        sdPasswordInput.setText("");
         sdNameInput.setText("");
         sdPhoneInput.setText("");
         sdEmailInput.setText("");
         sdStatusCombo.setSelectedIndex(0);
+    }
+
+    public void openProfile() {
+        if (currentUser == null) {
+            JOptionPane.showMessageDialog(this, "No user is logged in.");
+            return;
+        }
+        new ProfileDialog(this, currentUser).setVisible(true);
+        try {
+            Users.User updated = Users.findById(Users.load(), currentUser.getUserId());
+            if (updated != null) {
+                currentUser = updated;
+                headingTag.setText("Logged in as " + currentUser.getFullName());
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Cannot read user file");
+        }
+    }
+
+    public void resetPass(String id, String role) {
+        id = id.trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a " + role.toLowerCase() + " first.");
+            return;
+        }
+        try {
+            Users.User target = Users.findById(Users.load(), id);
+            if (target == null) {
+                JOptionPane.showMessageDialog(this, role + " " + id + " not found.");
+                return;
+            }
+            int choice = JOptionPane.showConfirmDialog(this,
+                    "Reset the password of " + target.getFullName() + " and send it to " + target.getEmail() + "?", "Reset Password", JOptionPane.YES_NO_OPTION);
+            if (choice != JOptionPane.YES_OPTION) {
+                return;
+            }
+            String newPassword = EmailSend.generatePassword();
+            try {
+                EmailSend.sendNewPassword(target.getEmail(), target.getFullName(), newPassword);
+            } catch (Exception sendError) {
+                JOptionPane.showMessageDialog(this,
+                        "The email could not be sent, so the password was not changed:\n" + sendError.getMessage(), "Email failed", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            Users.update(target.getUserId(), target.getUsername(), newPassword,
+                    target.getFullName(), target.getPhone(), target.getEmail(), target.getAccountStatus());
+            JOptionPane.showMessageDialog(this, "New password sent to " + target.getEmail() + ".");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void emailFirstPassword(String email, String fullName, String password) {
+        try {
+            EmailSend.sendNewPassword(email, fullName, password);
+            popup("Login details sent to " + email + ".");
+        } catch (Exception sendError) {
+            alertUser("The account was created, but the email could not be sent:\n" + sendError.getMessage()
+                    + "\nSelect the account and use Reset Password to send a new one.");
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -228,6 +288,7 @@ public class AdminMenu extends javax.swing.JFrame {
         headerWrap = new javax.swing.JPanel();
         headingTag = new javax.swing.JLabel();
         headerRightWrap = new javax.swing.JPanel();
+        profileBtn = new javax.swing.JButton();
         signOutBtn = new javax.swing.JButton();
         tabStrip = new javax.swing.JTabbedPane();
         staffWrap = new javax.swing.JPanel();
@@ -245,7 +306,6 @@ public class AdminMenu extends javax.swing.JFrame {
         sfIdInput = new javax.swing.JTextField();
         sfUsernameTag = new javax.swing.JLabel();
         sfUsernameInput = new javax.swing.JTextField();
-        sfPasswordTag = new javax.swing.JLabel();
         sfNameTag = new javax.swing.JLabel();
         sfNameInput = new javax.swing.JTextField();
         sfPhoneTag = new javax.swing.JLabel();
@@ -256,12 +316,12 @@ public class AdminMenu extends javax.swing.JFrame {
         sfRoleCombo = new javax.swing.JComboBox<>();
         sfStatusTag = new javax.swing.JLabel();
         sfStatusCombo = new javax.swing.JComboBox<>();
+        sfResetPassBtn = new javax.swing.JButton();
         staffButtonsWrap = new javax.swing.JPanel();
         sfAddBtn = new javax.swing.JButton();
         sfSaveBtn = new javax.swing.JButton();
         sfRemoveBtn = new javax.swing.JButton();
         sfResetBtn = new javax.swing.JButton();
-        sfPasswordInput = new javax.swing.JTextField();
         studentWrap = new javax.swing.JPanel();
         studentLeftWrap = new javax.swing.JPanel();
         studentSearchWrap = new javax.swing.JPanel();
@@ -277,7 +337,6 @@ public class AdminMenu extends javax.swing.JFrame {
         sdIdInput = new javax.swing.JTextField();
         sdUsernameTag = new javax.swing.JLabel();
         sdUsernameInput = new javax.swing.JTextField();
-        sdPasswordTag = new javax.swing.JLabel();
         sdNameTag = new javax.swing.JLabel();
         sdNameInput = new javax.swing.JTextField();
         sdPhoneTag = new javax.swing.JLabel();
@@ -286,12 +345,12 @@ public class AdminMenu extends javax.swing.JFrame {
         sdEmailInput = new javax.swing.JTextField();
         sdStatusTag = new javax.swing.JLabel();
         sdStatusCombo = new javax.swing.JComboBox<>();
+        sdResetPassBtn = new javax.swing.JButton();
         studentButtonsWrap = new javax.swing.JPanel();
         sdAddBtn = new javax.swing.JButton();
         sdSaveBtn = new javax.swing.JButton();
         sdRemoveBtn = new javax.swing.JButton();
         sdResetBtn = new javax.swing.JButton();
-        sdPasswordInput = new javax.swing.JTextField();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -318,6 +377,14 @@ public class AdminMenu extends javax.swing.JFrame {
 
         headerRightWrap.setOpaque(false);
         headerRightWrap.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+
+        profileBtn.setText("Profile");
+        profileBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                profileBtnActionPerformed(evt);
+            }
+        });
+        headerRightWrap.add(profileBtn);
 
         signOutBtn.setText("Logout");
         signOutBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -429,14 +496,6 @@ public class AdminMenu extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         staffFieldsWrap.add(sfUsernameInput, gridBagConstraints);
 
-        sfPasswordTag.setText("Password");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
-        staffFieldsWrap.add(sfPasswordTag, gridBagConstraints);
-
         sfNameTag.setText("Full Name *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -521,6 +580,20 @@ public class AdminMenu extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         staffFieldsWrap.add(sfStatusCombo, gridBagConstraints);
 
+        sfResetPassBtn.setText("Reset Password");
+        sfResetPassBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sfResetPassBtnActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(14, 6, 4, 6);
+        staffFieldsWrap.add(sfResetPassBtn, gridBagConstraints);
+
         staffButtonsWrap.setLayout(new java.awt.GridLayout(2, 2, 8, 8));
 
         sfAddBtn.setText("Add");
@@ -557,20 +630,12 @@ public class AdminMenu extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridy = 9;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(14, 6, 6, 6);
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
         staffFieldsWrap.add(staffButtonsWrap, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(4, 5, 4, 6);
-        staffFieldsWrap.add(sfPasswordInput, gridBagConstraints);
 
         staffFormWrap.add(staffFieldsWrap, java.awt.BorderLayout.PAGE_START);
 
@@ -669,14 +734,6 @@ public class AdminMenu extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         studentFieldsWrap.add(sdUsernameInput, gridBagConstraints);
 
-        sdPasswordTag.setText("Password");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
-        studentFieldsWrap.add(sdPasswordTag, gridBagConstraints);
-
         sdNameTag.setText("Full Name *");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -743,6 +800,20 @@ public class AdminMenu extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
         studentFieldsWrap.add(sdStatusCombo, gridBagConstraints);
 
+        sdResetPassBtn.setText("Reset Password");
+        sdResetPassBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sdResetPassBtnActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(14, 6, 4, 6);
+        studentFieldsWrap.add(sdResetPassBtn, gridBagConstraints);
+
         studentButtonsWrap.setLayout(new java.awt.GridLayout(2, 2, 8, 8));
 
         sdAddBtn.setText("Add");
@@ -779,27 +850,12 @@ public class AdminMenu extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 8;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.insets = new java.awt.Insets(14, 6, 6, 6);
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
         studentFieldsWrap.add(studentButtonsWrap, gridBagConstraints);
-
-        sdPasswordInput.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                sdPasswordInputActionPerformed(evt);
-            }
-        });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(4, 6, 4, 6);
-        studentFieldsWrap.add(sdPasswordInput, gridBagConstraints);
-        sdPasswordInput.getAccessibleContext().setAccessibleName("");
 
         studentFormWrap.add(studentFieldsWrap, java.awt.BorderLayout.PAGE_START);
 
@@ -815,17 +871,13 @@ public class AdminMenu extends javax.swing.JFrame {
 
     private void sfAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sfAddBtnActionPerformed
         String username = sfUsernameInput.getText().trim();
-        String password = sfPasswordInput.getText();
         String fullName = sfNameInput.getText().trim();
         String phone = sfPhoneInput.getText().trim();
         String email = sfEmailInput.getText().trim();
         if (!detailsOk(username, fullName, phone, email)) {
             return;
         }
-        if (password.length() < 6) {
-            alertUser("A new account needs a password of at least 6 characters.");
-            return;
-        }
+        String password = EmailSend.generatePassword();
         String role = (String) sfRoleCombo.getSelectedItem();
         try {
             if (!Users.add(username, password, role, fullName, phone, email)) {
@@ -839,6 +891,7 @@ public class AdminMenu extends javax.swing.JFrame {
                 Users.save(accounts);
             }
             popup(role + " account for " + fullName + " created.");
+            emailFirstPassword(email, fullName, password);
             blankStaffForm();
             fillStaffGrid();
         } catch (Exception ex) {
@@ -853,15 +906,10 @@ public class AdminMenu extends javax.swing.JFrame {
             return;
         }
         String username = sfUsernameInput.getText().trim();
-        String password = sfPasswordInput.getText();
         String fullName = sfNameInput.getText().trim();
         String phone = sfPhoneInput.getText().trim();
         String email = sfEmailInput.getText().trim();
         if (!detailsOk(username, fullName, phone, email)) {
-            return;
-        }
-        if (!password.isEmpty() && password.length() < 6) {
-            alertUser("A new password needs at least 6 characters (leave it blank to keep the old one).");
             return;
         }
         try {
@@ -876,7 +924,7 @@ public class AdminMenu extends javax.swing.JFrame {
                 alertUser("Manager and Administrator accounts cannot be edited here.");
                 return;
             }
-            Users.update(id, username, password, fullName, phone, email, (String) sfStatusCombo.getSelectedItem());
+            Users.update(id, username, "", fullName, phone, email, (String) sfStatusCombo.getSelectedItem());
             String newRole = (String) sfRoleCombo.getSelectedItem();
             if (!newRole.equalsIgnoreCase(current.getRole())) {
                 List<Users.User> accounts = Users.load();
@@ -940,17 +988,13 @@ public class AdminMenu extends javax.swing.JFrame {
 
     private void sdAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sdAddBtnActionPerformed
         String username = sdUsernameInput.getText().trim();
-        String password = sdPasswordInput.getText();
         String fullName = sdNameInput.getText().trim();
         String phone = sdPhoneInput.getText().trim();
         String email = sdEmailInput.getText().trim();
         if (!detailsOk(username, fullName, phone, email)) {
             return;
         }
-        if (password.length() < 6) {
-            alertUser("A new account needs a password of at least 6 characters.");
-            return;
-        }
+        String password = EmailSend.generatePassword();
         try {
             if (!Users.add(username, password, "Student", fullName, phone, email)) {
                 alertUser("The username \"" + username + "\" is already taken.");
@@ -962,6 +1006,7 @@ public class AdminMenu extends javax.swing.JFrame {
                 Users.save(accounts);
             }
             popup("Student account for " + fullName + " created.");
+            emailFirstPassword(email, fullName, password);
             blankStudentForm();
             fillStudentGrid();
         } catch (Exception ex) {
@@ -976,15 +1021,10 @@ public class AdminMenu extends javax.swing.JFrame {
             return;
         }
         String username = sdUsernameInput.getText().trim();
-        String password = sdPasswordInput.getText();
         String fullName = sdNameInput.getText().trim();
         String phone = sdPhoneInput.getText().trim();
         String email = sdEmailInput.getText().trim();
         if (!detailsOk(username, fullName, phone, email)) {
-            return;
-        }
-        if (!password.isEmpty() && password.length() < 6) {
-            alertUser("A new password needs at least 6 characters (leave it blank to keep the old one).");
             return;
         }
         try {
@@ -995,7 +1035,7 @@ public class AdminMenu extends javax.swing.JFrame {
                 fillStudentGrid();
                 return;
             }
-            Users.update(id, username, password, fullName, phone, email, (String) sdStatusCombo.getSelectedItem());
+            Users.update(id, username, "", fullName, phone, email, (String) sdStatusCombo.getSelectedItem());
             popup(id + " updated.");
             blankStudentForm();
             fillStudentGrid();
@@ -1062,6 +1102,10 @@ public class AdminMenu extends javax.swing.JFrame {
         blankStudentForm();
     }//GEN-LAST:event_sdListAllBtnActionPerformed
 
+    private void profileBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileBtnActionPerformed
+        openProfile();
+    }//GEN-LAST:event_profileBtnActionPerformed
+
     private void signOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signOutBtnActionPerformed
         if (JOptionPane.showConfirmDialog(this, "Sign out now?", "Logout", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
             dispose();
@@ -1082,9 +1126,13 @@ public class AdminMenu extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tabStripStateChanged
 
-    private void sdPasswordInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sdPasswordInputActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sdPasswordInputActionPerformed
+    private void sfResetPassBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sfResetPassBtnActionPerformed
+        resetPass(sfIdInput.getText(), "Staff member");
+    }//GEN-LAST:event_sfResetPassBtnActionPerformed
+
+    private void sdResetPassBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sdResetPassBtnActionPerformed
+        resetPass(sdIdInput.getText(), "Student");
+    }//GEN-LAST:event_sdResetPassBtnActionPerformed
 
     private class RowWatcher implements javax.swing.event.ListSelectionListener {
 
@@ -1113,6 +1161,7 @@ public class AdminMenu extends javax.swing.JFrame {
     private javax.swing.JLabel headingTag;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JButton profileBtn;
     private javax.swing.JButton sdAddBtn;
     private javax.swing.JTextField sdEmailInput;
     private javax.swing.JLabel sdEmailTag;
@@ -1125,12 +1174,11 @@ public class AdminMenu extends javax.swing.JFrame {
     private javax.swing.JButton sdListAllBtn;
     private javax.swing.JTextField sdNameInput;
     private javax.swing.JLabel sdNameTag;
-    private javax.swing.JTextField sdPasswordInput;
-    private javax.swing.JLabel sdPasswordTag;
     private javax.swing.JTextField sdPhoneInput;
     private javax.swing.JLabel sdPhoneTag;
     private javax.swing.JButton sdRemoveBtn;
     private javax.swing.JButton sdResetBtn;
+    private javax.swing.JButton sdResetPassBtn;
     private javax.swing.JButton sdSaveBtn;
     private javax.swing.JComboBox<String> sdStatusCombo;
     private javax.swing.JLabel sdStatusTag;
@@ -1148,12 +1196,11 @@ public class AdminMenu extends javax.swing.JFrame {
     private javax.swing.JButton sfListAllBtn;
     private javax.swing.JTextField sfNameInput;
     private javax.swing.JLabel sfNameTag;
-    private javax.swing.JTextField sfPasswordInput;
-    private javax.swing.JLabel sfPasswordTag;
     private javax.swing.JTextField sfPhoneInput;
     private javax.swing.JLabel sfPhoneTag;
     private javax.swing.JButton sfRemoveBtn;
     private javax.swing.JButton sfResetBtn;
+    private javax.swing.JButton sfResetPassBtn;
     private javax.swing.JComboBox<String> sfRoleCombo;
     private javax.swing.JLabel sfRoleTag;
     private javax.swing.JButton sfSaveBtn;
