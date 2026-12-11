@@ -54,21 +54,93 @@ public class AttendanceFrame extends JFrame{
         @Override public boolean isCellEditable(int row, int column) { return false; }
     };
     private final JTable reportTable = new JTable(reportModel);
+    private final JTextField rosterClassField = new JTextField(12);
+    private final DefaultTableModel rosterModel = new DefaultTableModel(new String[]{
+        "Booking ID", "Student ID", "Student name", "Attendance ID", "Status"}, 0) {
+        @Override public boolean isCellEditable(int row, int column) { return false; }
+    };
+    private final JTable rosterTable = new JTable(rosterModel);
+    private final JTabbedPane tabs = new JTabbedPane();
+    private String lastReport = "";
+    private String lastRosterClass = "";
     private List<AttendanceService.AttendanceView> displayedRows;
 
     public AttendanceFrame() {
         super("Attendance Officer - Manage Class Attendance");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Manage attendance", recordsPanel());
+        tabs.addTab("Class roster", rosterPanel());
         tabs.addTab("Attendance report", reportPanel());
-        add(tabs);
+        tabs.addChangeListener(event -> {
+            if (tabs.getSelectedIndex() == 1 && !lastRosterClass.isEmpty()) refreshRoster();
+            if (tabs.getSelectedIndex() == 2) refreshReport();
+        });
+        JButton logoutButton = new JButton("Logout");
+        logoutButton.addActionListener(event -> {
+            new login().setVisible(true);
+            dispose();
+        });
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        top.add(logoutButton);
+        add(top, BorderLayout.NORTH);
+        add(tabs, BorderLayout.CENTER);
 
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getSelectionModel().addListSelectionListener(event -> loadSelectedRecord());
         setSize(1_120, 620);
         setLocationRelativeTo(null);
         refreshTable();
+    }
+
+    private JPanel rosterPanel() {
+        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        controls.add(new JLabel("Class ID"));
+        controls.add(rosterClassField);
+        JButton viewButton = new JButton("View roster");
+        viewButton.addActionListener(event -> {
+            String classId = rosterClassField.getText().trim();
+            if (classId.isEmpty()) {
+                info("Enter a class ID first.");
+                return;
+            }
+            lastRosterClass = classId;
+            refreshRoster();
+        });
+        controls.add(viewButton);
+        JLabel hint = new JLabel("Select an unrecorded booking to add attendance.");
+        rosterTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        rosterTable.getSelectionModel().addListSelectionListener(event -> {
+            if (event.getValueIsAdjusting()) return;
+            int row = rosterTable.getSelectedRow();
+            if (row < 0) return;
+            String attendanceId = String.valueOf(rosterModel.getValueAt(row, 3));
+            if (!attendanceId.isEmpty()) {
+                hint.setText("Attendance already recorded: " + attendanceId + ". Update it on Manage attendance.");
+                return;
+            }
+            clearForm();
+            bookingIdField.setText(String.valueOf(rosterModel.getValueAt(row, 0)));
+            hint.setText("Booking selected. Open Manage attendance to add its record.");
+        });
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.add(controls, BorderLayout.NORTH);
+        panel.add(new JScrollPane(rosterTable), BorderLayout.CENTER);
+        panel.add(hint, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    private void refreshRoster() {
+        try {
+            List<AttendanceService.RosterItem> rows = service.viewRoster(lastRosterClass);
+            rosterModel.setRowCount(0);
+            for (AttendanceService.RosterItem row : rows) {
+                rosterModel.addRow(new Object[]{row.getBookingId(), row.getStudentId(),
+                    row.getStudentName(), row.getAttendanceId(), row.getAttendanceStatus()});
+            }
+            if (rows.isEmpty()) info("No non-cancelled bookings found for this class ID.");
+        } catch (IOException | IllegalArgumentException error) {
+            error(error);
+        }
     }
 
     private JPanel recordsPanel() {
@@ -84,12 +156,15 @@ public class AttendanceFrame extends JFrame{
         controls.setBorder(BorderFactory.createTitledBorder("Attendance report"));
         JButton byStudentButton = new JButton("Report by student");
         JButton byClassButton = new JButton("Report by class");
+        JButton refreshButton = new JButton("Refresh report");
         controls.add(new JLabel("Search student / class"));
         controls.add(reportFilterField);
         controls.add(byStudentButton);
         controls.add(byClassButton);
-        byStudentButton.addActionListener(event -> showStudentReport());
-        byClassButton.addActionListener(event -> showClassReport());
+        controls.add(refreshButton);
+        byStudentButton.addActionListener(event -> { lastReport = "student"; refreshReport(); });
+        byClassButton.addActionListener(event -> { lastReport = "class"; refreshReport(); });
+        refreshButton.addActionListener(event -> refreshReport());
 
         JPanel panel = new JPanel(new BorderLayout(8, 8));
         panel.add(controls, BorderLayout.NORTH);
@@ -213,14 +288,24 @@ public class AttendanceFrame extends JFrame{
 
     private void showStudentReport() {
         try {
+            reportModel.setColumnIdentifiers(new String[]{"Student ID", "Student Name",
+                "Present", "Late", "Absent", "Attended", "Total"});
             showReportRows(service.reportByStudent(), "Attendance report by student");
         } catch (IOException error) {
             error(error);
         }
     }
 
+    private void refreshReport() {
+        if ("student".equals(lastReport)) showStudentReport();
+        else if ("class".equals(lastReport)) showClassReport();
+        else reportTitle.setText("Choose Report by student or Report by class.");
+    }
+
     private void showClassReport() {
         try {
+            reportModel.setColumnIdentifiers(new String[]{"Class ID", "Discipline",
+                "Present", "Late", "Absent", "Attended", "Total"});
             showReportRows(service.reportByClass(), "Attendance report by class");
         } catch (IOException error) {
             error(error);
