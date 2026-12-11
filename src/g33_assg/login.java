@@ -181,7 +181,7 @@ public class login extends javax.swing.JFrame {
             new AttendanceFrame().setVisible(true);
         } else if (role.equalsIgnoreCase("student")) {
             this.dispose();
-            new g33_assg.StudentForms.StudentMain(user.getFullName(), user.getUserId());
+            new g33_assg.StudentForms.StudentMain(user);
         } else if (role.equalsIgnoreCase("FacilitiesOfficer")) {
             this.dispose();
             new FacilitiesOfficerMenu(user).setVisible(true);

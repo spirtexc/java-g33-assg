@@ -4,6 +4,9 @@
  */
 package g33_assg.StudentForms;
 import javax.swing.*;
+
+import g33_assg.*;
+
 import java.awt.*;
 
 /**
@@ -13,15 +16,17 @@ import java.awt.*;
 public class StudentMain {
     private final String fullName, id;
     LoadTables tables = new LoadTables();
+    private Users.User currentUser;
     public static void main(String args[])
     {
         
     }
     
-    public StudentMain(String name, String id) {
-        this.fullName = name;
-        this.id = id;
-        
+    public StudentMain(Users.User user) {
+        this.currentUser = user;
+        this.fullName = user.getFullName();
+        this.id = user.getUserId();
+
         JFrame mainFrame = new JFrame("Lab 8");
         mainFrame.setSize(500, 500);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -68,10 +73,12 @@ public class StudentMain {
         JLabel lblName = new JLabel("Name: " + fullName);
         JLabel lblId = new JLabel("ID: " + id);
         JButton btnLogout = new JButton("Logout");
+        JButton btnProfile = new JButton("Profile");
 
         headerRight2.add(lblName);
         headerRight2.add(lblId);
         headerRight.add(headerRight2);
+        headerRight.add(btnProfile);
         headerRight.add(btnLogout);
         header.add(headerRight, BorderLayout.EAST);
         
@@ -85,6 +92,11 @@ public class StudentMain {
         {
             new g33_assg.login().setVisible(true);
             mainFrame.dispose();
+        });
+
+        btnProfile.addActionListener(e ->
+        {
+            new Manager(currentUser).openProfile();
         });
     }
 }
