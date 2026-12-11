@@ -17,6 +17,7 @@ import javax.swing.table.DefaultTableModel;
 public class Manager extends javax.swing.JFrame {
 
     private boolean loadingYears = false;
+    private Users.User currentUser;
 
     public Manager() {
         initComponents();
@@ -41,6 +42,7 @@ public class Manager extends javax.swing.JFrame {
 
     public Manager(Users.User user) {
         this();
+        currentUser = user;
         lblWelcome.setText("Logged in as " + user.getFullName());
     }
 
@@ -52,6 +54,7 @@ public class Manager extends javax.swing.JFrame {
         lblTitle = new javax.swing.JLabel();
         pnlHeaderRight = new javax.swing.JPanel();
         lblWelcome = new javax.swing.JLabel();
+        btnProfile = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
         tabMain = new javax.swing.JTabbedPane();
         pnlAdmin = new javax.swing.JPanel();
@@ -132,6 +135,14 @@ public class Manager extends javax.swing.JFrame {
 
         lblWelcome.setText("Logged in as <UserName>");
         pnlHeaderRight.add(lblWelcome);
+
+        btnProfile.setText("My Profile");
+        btnProfile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProfileActionPerformed(evt);
+            }
+        });
+        pnlHeaderRight.add(btnProfile);
 
         btnLogout.setText("Logout");
         btnLogout.addActionListener(new java.awt.event.ActionListener() {
@@ -581,6 +592,10 @@ public class Manager extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnLogoutActionPerformed
 
+    private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
+        openProfile();
+    }//GEN-LAST:event_btnProfileActionPerformed
+
     private void cbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbStatusActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cbStatusActionPerformed
@@ -928,6 +943,23 @@ public class Manager extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    public void openProfile() {
+        if (currentUser == null) {
+            JOptionPane.showMessageDialog(this, "No user is logged in.");
+            return;
+        }
+        new ProfileDialog(this, currentUser).setVisible(true);
+        try {
+            Users.User updated = Users.findById(Users.load(), currentUser.getUserId());
+            if (updated != null) {
+                currentUser = updated;
+                lblWelcome.setText("Logged in as " + currentUser.getFullName());
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Cannot read user file");
+        }
+    }
+
     private void clearForm() {
         tblAdmin.clearSelection();
         txtUserId.setText("");
@@ -952,6 +984,7 @@ public class Manager extends javax.swing.JFrame {
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnProfile;
     private javax.swing.JButton btnResetPass;
     private javax.swing.JButton btnRevenueRefresh;
     private javax.swing.JButton btnStaffReset;
