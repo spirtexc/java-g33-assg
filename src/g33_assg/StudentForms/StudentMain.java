@@ -27,7 +27,7 @@ public class StudentMain {
         this.fullName = user.getFullName();
         this.id = user.getUserId();
 
-        JFrame mainFrame = new JFrame("Lab 8");
+        JFrame mainFrame = new JFrame("Student Dashboard");
         mainFrame.setSize(500, 500);
         mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setLocationRelativeTo(null);
